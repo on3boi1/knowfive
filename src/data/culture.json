@@ -1,0 +1,3038 @@
+{
+  "retrievedAt": "2026-12-03T02:23:24.963Z",
+  "license": "CC0-1.0",
+  "categories": {
+    "music": [
+      {
+        "id": "Q104358",
+        "name": "Billie Holiday",
+        "symbol": "BH",
+        "fields": {
+          "country": [
+            "United States"
+          ],
+          "genre": [
+            "jazz",
+            "jazz blues",
+            "ballad",
+            "swing",
+            "vocal jazz"
+          ],
+          "instrument": [
+            "voice"
+          ],
+          "birthplace": [
+            "Philadelphia"
+          ],
+          "year": 1915
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q104358&oldid=2576401863",
+        "observedAt": "2026-11-30T18:23:32Z",
+        "revision": 2576401863
+      },
+      {
+        "id": "Q125121",
+        "name": "Aretha Franklin",
+        "symbol": "AF",
+        "fields": {
+          "country": [
+            "United States"
+          ],
+          "genre": [
+            "soul",
+            "funk",
+            "gospel music",
+            "pop music",
+            "pop rock"
+          ],
+          "instrument": [
+            "piano",
+            "voice"
+          ],
+          "birthplace": [
+            "Memphis"
+          ],
+          "year": 1942
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q125121&oldid=2576060396",
+        "observedAt": "2026-11-29T12:54:01Z",
+        "revision": 2576060396
+      },
+      {
+        "id": "Q130798",
+        "name": "Kendrick Lamar",
+        "symbol": "KL",
+        "fields": {
+          "country": [
+            "United States"
+          ],
+          "genre": [
+            "West Coast hip-hop",
+            "progressive rap",
+            "alternative hip-hop",
+            "jazz rap",
+            "conscious hip-hop"
+          ],
+          "instrument": [
+            "voice"
+          ],
+          "birthplace": [
+            "Compton"
+          ],
+          "year": 1987
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q130798&oldid=2576120801",
+        "observedAt": "2026-11-29T16:52:12Z",
+        "revision": 2576120801
+      },
+      {
+        "id": "Q13476175",
+        "name": "Lorde",
+        "symbol": "L",
+        "fields": {
+          "country": [
+            "New Zealand",
+            "Croatia"
+          ],
+          "genre": [
+            "art pop",
+            "dream pop",
+            "electronica",
+            "indie pop"
+          ],
+          "instrument": [
+            "voice"
+          ],
+          "birthplace": [
+            "Takapuna",
+            "Auckland"
+          ],
+          "year": 1996
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q13476175&oldid=2575470056",
+        "observedAt": "2026-11-27T11:40:25Z",
+        "revision": 2575470056
+      },
+      {
+        "id": "Q146256",
+        "name": "Miriam Makeba",
+        "symbol": "MM",
+        "fields": {
+          "country": [
+            "Algeria",
+            "South Africa"
+          ],
+          "genre": [
+            "marabi",
+            "rock music",
+            "world music",
+            "African popular music",
+            "jazz"
+          ],
+          "instrument": [
+            "voice"
+          ],
+          "birthplace": [
+            "Johannesburg"
+          ],
+          "year": 1932
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q146256&oldid=2575107563",
+        "observedAt": "2026-11-26T10:11:45Z",
+        "revision": 2575107563
+      },
+      {
+        "id": "Q15869",
+        "name": "Freddie Mercury",
+        "symbol": "FM",
+        "fields": {
+          "country": [
+            "United Kingdom",
+            "Sultanate of Zanzibar"
+          ],
+          "genre": [
+            "hard rock",
+            "glam rock",
+            "rock and roll",
+            "pop rock",
+            "traditional heavy metal"
+          ],
+          "instrument": [
+            "guitar",
+            "piano",
+            "Hammond organ",
+            "keyboard instrument",
+            "voice"
+          ],
+          "birthplace": [
+            "Zanzibar City"
+          ],
+          "year": 1946
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q15869&oldid=2576864783",
+        "observedAt": "2026-12-02T03:41:57Z",
+        "revision": 2576864783
+      },
+      {
+        "id": "Q16233663",
+        "name": "Wizkid",
+        "symbol": "W",
+        "fields": {
+          "country": [
+            "Nigeria"
+          ],
+          "genre": [
+            "Afrobeats",
+            "dancehall",
+            "rhythm and blues"
+          ],
+          "instrument": [
+            "voice"
+          ],
+          "birthplace": [
+            "Lagos"
+          ],
+          "year": 1990
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q16233663&oldid=2573511215",
+        "observedAt": "2026-11-22T05:20:22Z",
+        "revision": 2573511215
+      },
+      {
+        "id": "Q17305712",
+        "name": "Burna Boy",
+        "symbol": "BB",
+        "fields": {
+          "country": [
+            "Nigeria",
+            "United States"
+          ],
+          "genre": [
+            "Afrobeat",
+            "dancehall",
+            "reggae",
+            "hip-hop",
+            "rhythm and blues"
+          ],
+          "instrument": [
+            "voice"
+          ],
+          "birthplace": [
+            "Port Harcourt"
+          ],
+          "year": 1991
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q17305712&oldid=2574123644",
+        "observedAt": "2026-11-23T18:26:55Z",
+        "revision": 2574123644
+      },
+      {
+        "id": "Q1768",
+        "name": "Ella Fitzgerald",
+        "symbol": "EF",
+        "fields": {
+          "country": [
+            "United States"
+          ],
+          "genre": [
+            "jazz",
+            "swing",
+            "traditional pop",
+            "soul"
+          ],
+          "instrument": [
+            "piano",
+            "voice"
+          ],
+          "birthplace": [
+            "Newport News"
+          ],
+          "year": 1917
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q1768&oldid=2576772737",
+        "observedAt": "2026-12-01T20:33:21Z",
+        "revision": 2576772737
+      },
+      {
+        "id": "Q1779",
+        "name": "Louis Armstrong",
+        "symbol": "LA",
+        "fields": {
+          "country": [
+            "United States"
+          ],
+          "genre": [
+            "jazz"
+          ],
+          "instrument": [
+            "trumpet",
+            "cornet",
+            "voice"
+          ],
+          "birthplace": [
+            "New Orleans"
+          ],
+          "year": 1901
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q1779&oldid=2574145134",
+        "observedAt": "2026-11-23T20:02:57Z",
+        "revision": 2574145134
+      },
+      {
+        "id": "Q180453",
+        "name": "Dolly Parton",
+        "symbol": "DP",
+        "fields": {
+          "country": [
+            "United States"
+          ],
+          "genre": [
+            "country music",
+            "ballad",
+            "gospel music",
+            "bluegrass music",
+            "country pop"
+          ],
+          "instrument": [
+            "voice",
+            "guitar",
+            "banjo",
+            "autoharp"
+          ],
+          "birthplace": [
+            "Pittman Center"
+          ],
+          "year": 1946
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q180453&oldid=2575127766",
+        "observedAt": "2026-11-26T11:48:21Z",
+        "revision": 2575127766
+      },
+      {
+        "id": "Q187814",
+        "name": "Tracy Chapman",
+        "symbol": "TC",
+        "fields": {
+          "country": [
+            "United States"
+          ],
+          "genre": [
+            "alternative rock",
+            "American folk music",
+            "blues",
+            "soul",
+            "pop music"
+          ],
+          "instrument": [
+            "voice"
+          ],
+          "birthplace": [
+            "Cleveland"
+          ],
+          "year": 1964
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q187814&oldid=2565846911",
+        "observedAt": "2026-11-07T10:29:10Z",
+        "revision": 2565846911
+      },
+      {
+        "id": "Q194187",
+        "name": "Sade Adu",
+        "symbol": "SA",
+        "fields": {
+          "genre": [
+            "soul",
+            "jazz",
+            "funk",
+            "rhythm and blues",
+            "soft rock"
+          ],
+          "instrument": [
+            "voice"
+          ],
+          "birthplace": [
+            "Ibadan"
+          ],
+          "year": 1959
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q194187&oldid=2571206493",
+        "observedAt": "2026-11-18T02:04:37Z",
+        "revision": 2571206493
+      },
+      {
+        "id": "Q205721",
+        "name": "Joni Mitchell",
+        "symbol": "JM",
+        "fields": {
+          "country": [
+            "Canada",
+            "United States"
+          ],
+          "genre": [
+            "folk rock",
+            "folk jazz",
+            "pop music",
+            "world music",
+            "folk music"
+          ],
+          "instrument": [
+            "Appalachian dulcimer",
+            "piano",
+            "guitar",
+            "voice"
+          ],
+          "birthplace": [
+            "Fort Macleod"
+          ],
+          "year": 1943
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q205721&oldid=2574766337",
+        "observedAt": "2026-11-25T09:01:11Z",
+        "revision": 2574766337
+      },
+      {
+        "id": "Q210734",
+        "name": "Youssou N’Dour",
+        "symbol": "YN",
+        "fields": {
+          "country": [
+            "Senegal"
+          ],
+          "genre": [
+            "mbalax",
+            "Afrobeat"
+          ],
+          "instrument": [
+            "voice"
+          ],
+          "birthplace": [
+            "Dakar"
+          ],
+          "year": 1959
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q210734&oldid=2570046523",
+        "observedAt": "2026-11-15T23:16:38Z",
+        "revision": 2570046523
+      },
+      {
+        "id": "Q231276",
+        "name": "Angelique Kidjo",
+        "symbol": "AK",
+        "fields": {
+          "country": [
+            "Benin",
+            "France"
+          ],
+          "genre": [
+            "jazz",
+            "zouk",
+            "gospel music",
+            "music of Latin America",
+            "world music"
+          ],
+          "instrument": [
+            "voice"
+          ],
+          "birthplace": [
+            "Ouidah"
+          ],
+          "year": 1960
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q231276&oldid=2565398581",
+        "observedAt": "2026-11-06T13:23:59Z",
+        "revision": 2565398581
+      },
+      {
+        "id": "Q23215",
+        "name": "Adele",
+        "symbol": "A",
+        "fields": {
+          "country": [
+            "United Kingdom"
+          ],
+          "genre": [
+            "pop music",
+            "blue-eyed soul",
+            "rhythm and blues",
+            "soul",
+            "jazz"
+          ],
+          "instrument": [
+            "voice",
+            "guitar"
+          ],
+          "birthplace": [
+            "Tottenham",
+            "London"
+          ],
+          "year": 1988
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q23215&oldid=2575332368",
+        "observedAt": "2026-11-27T01:10:29Z",
+        "revision": 2575332368
+      },
+      {
+        "id": "Q26876",
+        "name": "Taylor Swift",
+        "symbol": "TS",
+        "fields": {
+          "country": [
+            "United States"
+          ],
+          "genre": [
+            "pop music",
+            "country music"
+          ],
+          "instrument": [
+            "banjo",
+            "guitar",
+            "piano",
+            "ukulele"
+          ],
+          "birthplace": [
+            "Reading Hospital"
+          ],
+          "year": 1989
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q26876&oldid=2576863743",
+        "observedAt": "2026-12-02T03:38:28Z",
+        "revision": 2576863743
+      },
+      {
+        "id": "Q2808",
+        "name": "Elton John",
+        "symbol": "EJ",
+        "fields": {
+          "country": [
+            "United Kingdom"
+          ],
+          "genre": [
+            "rock music",
+            "pop rock",
+            "glam rock",
+            "soft rock",
+            "rhythm and blues"
+          ],
+          "instrument": [
+            "piano",
+            "voice",
+            "guitar"
+          ],
+          "birthplace": [
+            "Pinner"
+          ],
+          "year": 1947
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q2808&oldid=2576807962",
+        "observedAt": "2026-12-01T23:27:39Z",
+        "revision": 2576807962
+      },
+      {
+        "id": "Q313453",
+        "name": "Stromae",
+        "symbol": "S",
+        "fields": {
+          "country": [
+            "Belgium"
+          ],
+          "genre": [
+            "Belgian hip hop",
+            "house music",
+            "electronic music",
+            "electropop",
+            "synth-pop"
+          ],
+          "instrument": [
+            "voice",
+            "keyboard instrument",
+            "drum kit",
+            "guitar"
+          ],
+          "birthplace": [
+            "Etterbeek"
+          ],
+          "year": 1985
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q313453&oldid=2574383777",
+        "observedAt": "2026-11-24T10:31:21Z",
+        "revision": 2574383777
+      },
+      {
+        "id": "Q313868",
+        "name": "Fela Kuti",
+        "symbol": "FK",
+        "fields": {
+          "country": [
+            "Nigeria"
+          ],
+          "genre": [
+            "jazz",
+            "highlife",
+            "Afrobeat"
+          ],
+          "instrument": [
+            "saxophone",
+            "voice",
+            "trumpet",
+            "electric guitar",
+            "keyboard instrument"
+          ],
+          "birthplace": [
+            "Abeokuta"
+          ],
+          "year": 1938
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q313868&oldid=2575244527",
+        "observedAt": "2026-11-26T20:18:26Z",
+        "revision": 2575244527
+      },
+      {
+        "id": "Q36844",
+        "name": "Rihanna",
+        "symbol": "R",
+        "fields": {
+          "country": [
+            "Barbados"
+          ],
+          "genre": [
+            "pop music",
+            "dancehall",
+            "contemporary R&B",
+            "electronic dance music",
+            "adult contemporary music"
+          ],
+          "instrument": [
+            "voice"
+          ],
+          "birthplace": [
+            "Saint Michael"
+          ],
+          "year": 1988
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q36844&oldid=2576838080",
+        "observedAt": "2026-12-02T01:39:36Z",
+        "revision": 2576838080
+      },
+      {
+        "id": "Q38257",
+        "name": "Enya",
+        "symbol": "E",
+        "fields": {
+          "country": [
+            "Ireland"
+          ],
+          "genre": [
+            "new age music",
+            "Celtic music",
+            "operatic pop"
+          ],
+          "instrument": [
+            "piano",
+            "voice"
+          ],
+          "birthplace": [
+            "Gaoth Dobhair"
+          ],
+          "year": 1961
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q38257&oldid=2574098402",
+        "observedAt": "2026-11-23T16:48:35Z",
+        "revision": 2574098402
+      },
+      {
+        "id": "Q409",
+        "name": "Bob Marley",
+        "symbol": "BM",
+        "fields": {
+          "country": [
+            "Jamaica"
+          ],
+          "genre": [
+            "reggae",
+            "ska",
+            "rocksteady"
+          ],
+          "instrument": [
+            "guitar",
+            "voice"
+          ],
+          "birthplace": [
+            "Nine Mile"
+          ],
+          "year": 1945
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q409&oldid=2576971824",
+        "observedAt": "2026-12-02T12:09:17Z",
+        "revision": 2576971824
+      },
+      {
+        "id": "Q42455",
+        "name": "Björk",
+        "symbol": "B",
+        "fields": {
+          "country": [
+            "Iceland"
+          ],
+          "genre": [
+            "rock music",
+            "alternative rock",
+            "experimental music",
+            "electronic music",
+            "art pop"
+          ],
+          "instrument": [
+            "keyboard instrument",
+            "flute",
+            "piano",
+            "pipe organ",
+            "harp"
+          ],
+          "birthplace": [
+            "Reykjavík"
+          ],
+          "year": 1965
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q42455&oldid=2575458902",
+        "observedAt": "2026-11-27T10:43:57Z",
+        "revision": 2575458902
+      },
+      {
+        "id": "Q474045",
+        "name": "Celia Cruz",
+        "symbol": "CC",
+        "fields": {
+          "country": [
+            "United States",
+            "Cuba"
+          ],
+          "genre": [
+            "Cuban rumba",
+            "salsa"
+          ],
+          "instrument": [
+            "voice"
+          ],
+          "birthplace": [
+            "Havana",
+            "Vereda Nueva, La Habana"
+          ],
+          "year": 1924
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q474045&oldid=2574962574",
+        "observedAt": "2026-11-25T22:51:13Z",
+        "revision": 2574962574
+      },
+      {
+        "id": "Q5383",
+        "name": "David Bowie",
+        "symbol": "DB",
+        "fields": {
+          "country": [
+            "United Kingdom"
+          ],
+          "genre": [
+            "pop music",
+            "rock music",
+            "glam rock",
+            "psychedelic rock",
+            "experimental rock"
+          ],
+          "instrument": [
+            "saxophone",
+            "guitar",
+            "piano",
+            "voice",
+            "keyboard instrument"
+          ],
+          "birthplace": [
+            "Brixton",
+            "London"
+          ],
+          "year": 1947
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q5383&oldid=2576063250",
+        "observedAt": "2026-11-29T13:07:42Z",
+        "revision": 2576063250
+      },
+      {
+        "id": "Q714",
+        "name": "Stevie Wonder",
+        "symbol": "SW",
+        "fields": {
+          "country": [
+            "United States",
+            "Ghana"
+          ],
+          "genre": [
+            "rhythm and blues",
+            "soul",
+            "funk",
+            "jazz",
+            "blues"
+          ],
+          "instrument": [
+            "piano",
+            "harmonica",
+            "voice",
+            "Marcodi",
+            "musical keyboard"
+          ],
+          "birthplace": [
+            "Saginaw"
+          ],
+          "year": 1950
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q714&oldid=2576978150",
+        "observedAt": "2026-12-02T12:54:43Z",
+        "revision": 2576978150
+      },
+      {
+        "id": "Q7542",
+        "name": "Prince",
+        "symbol": "P",
+        "fields": {
+          "country": [
+            "United States"
+          ],
+          "genre": [
+            "pop rock",
+            "synth funk",
+            "contemporary R&B",
+            "funk",
+            "pop soul"
+          ],
+          "instrument": [
+            "guitar",
+            "acoustic bass guitar",
+            "percussion instrument",
+            "Linn LM-1",
+            "piano"
+          ],
+          "birthplace": [
+            "Minneapolis"
+          ],
+          "year": 1958
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q7542&oldid=2574565890",
+        "observedAt": "2026-11-24T21:11:10Z",
+        "revision": 2574565890
+      }
+    ],
+    "movies": [
+      {
+        "id": "Q1056853",
+        "name": "In the Mood for Love",
+        "symbol": "ITMFL",
+        "fields": {
+          "country": [
+            "Hong Kong",
+            "France",
+            "Thailand"
+          ],
+          "genre": [
+            "romance film",
+            "drama film"
+          ],
+          "director": [
+            "Wong Kar-wai"
+          ],
+          "language": [
+            "Cantonese"
+          ],
+          "year": 2000
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q1056853&oldid=2576452932",
+        "observedAt": "2026-11-30T21:18:13Z",
+        "revision": 2576452932
+      },
+      {
+        "id": "Q11621",
+        "name": "E.T. the Extra-Terrestrial",
+        "symbol": "ETE",
+        "fields": {
+          "country": [
+            "United States"
+          ],
+          "genre": [
+            "science fiction film",
+            "drama film",
+            "children's film",
+            "family film"
+          ],
+          "director": [
+            "Steven Spielberg"
+          ],
+          "language": [
+            "English"
+          ],
+          "year": 1982
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q11621&oldid=2576220270",
+        "observedAt": "2026-11-30T00:55:14Z",
+        "revision": 2576220270
+      },
+      {
+        "id": "Q13417189",
+        "name": "Interstellar",
+        "symbol": "I",
+        "fields": {
+          "country": [
+            "United States",
+            "United Kingdom"
+          ],
+          "genre": [
+            "science fiction film",
+            "adventure film",
+            "dystopian film",
+            "drama film",
+            "time-travel film"
+          ],
+          "language": [
+            "English"
+          ],
+          "year": 2014
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q13417189&oldid=2571539242",
+        "observedAt": "2026-11-18T16:05:10Z",
+        "revision": 2571539242
+      },
+      {
+        "id": "Q155653",
+        "name": "Spirited Away",
+        "symbol": "SA",
+        "fields": {
+          "country": [
+            "Japan"
+          ],
+          "genre": [
+            "fantasy film",
+            "fantasy anime and manga",
+            "children's film",
+            "coming-of-age film",
+            "isekai"
+          ],
+          "director": [
+            "Hayao Miyazaki"
+          ],
+          "language": [
+            "Japanese"
+          ],
+          "year": 2001
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q155653&oldid=2576837016",
+        "observedAt": "2026-12-02T01:34:49Z",
+        "revision": 2576837016
+      },
+      {
+        "id": "Q174284",
+        "name": "Raiders of the Lost Ark",
+        "symbol": "ROTLA",
+        "fields": {
+          "country": [
+            "United States"
+          ],
+          "genre": [
+            "action film",
+            "treasure hunt film"
+          ],
+          "director": [
+            "Steven Spielberg"
+          ],
+          "language": [
+            "English"
+          ],
+          "year": 1981
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q174284&oldid=2576431258",
+        "observedAt": "2026-11-30T20:07:51Z",
+        "revision": 2576431258
+      },
+      {
+        "id": "Q186572",
+        "name": "Princess Mononoke",
+        "symbol": "PM",
+        "fields": {
+          "country": [
+            "Japan"
+          ],
+          "genre": [
+            "fantasy film",
+            "action film",
+            "drama film",
+            "coming-of-age film",
+            "anti-war film"
+          ],
+          "director": [
+            "Hayao Miyazaki"
+          ],
+          "language": [
+            "Japanese"
+          ],
+          "year": 1997
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q186572&oldid=2572941700",
+        "observedAt": "2026-11-21T01:13:41Z",
+        "revision": 2572941700
+      },
+      {
+        "id": "Q189505",
+        "name": "Jaws",
+        "symbol": "J",
+        "fields": {
+          "country": [
+            "United States"
+          ],
+          "genre": [
+            "thriller film",
+            "horror film",
+            "adventure film",
+            "suspense film",
+            "science fiction horror film"
+          ],
+          "director": [
+            "Steven Spielberg"
+          ],
+          "language": [
+            "English"
+          ],
+          "year": 1975
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q189505&oldid=2576432602",
+        "observedAt": "2026-11-30T20:12:22Z",
+        "revision": 2576432602
+      },
+      {
+        "id": "Q19355",
+        "name": "Life Is Beautiful",
+        "symbol": "LIB",
+        "fields": {
+          "country": [
+            "Italy"
+          ],
+          "genre": [
+            "comedy film",
+            "drama film"
+          ],
+          "director": [
+            "Roberto Benigni"
+          ],
+          "language": [
+            "Italian",
+            "German"
+          ],
+          "year": 1997
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q19355&oldid=2568043123",
+        "observedAt": "2026-11-11T18:50:09Z",
+        "revision": 2568043123
+      },
+      {
+        "id": "Q20948236",
+        "name": "Train to Busan",
+        "symbol": "TTB",
+        "fields": {
+          "country": [
+            "South Korea"
+          ],
+          "genre": [
+            "zombie film",
+            "horror film",
+            "action film",
+            "thriller film",
+            "apocalyptic film"
+          ],
+          "director": [
+            "Yeon Sang-ho"
+          ],
+          "language": [
+            "Korean"
+          ],
+          "year": 2016
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q20948236&oldid=2574281285",
+        "observedAt": "2026-11-24T03:23:59Z",
+        "revision": 2574281285
+      },
+      {
+        "id": "Q216006",
+        "name": "Pan's Labyrinth",
+        "symbol": "PL",
+        "fields": {
+          "country": [
+            "Spain"
+          ],
+          "genre": [
+            "fantasy film",
+            "drama film",
+            "war film",
+            "teen film"
+          ],
+          "director": [
+            "Guillermo del Toro"
+          ],
+          "language": [
+            "Spanish"
+          ],
+          "year": 2006
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q216006&oldid=2573364851",
+        "observedAt": "2026-11-21T20:53:45Z",
+        "revision": 2573364851
+      },
+      {
+        "id": "Q220741",
+        "name": "City of God",
+        "symbol": "COG",
+        "fields": {
+          "country": [
+            "Brazil",
+            "France"
+          ],
+          "genre": [
+            "drama film",
+            "crime film",
+            "coming-of-age film",
+            "hood film"
+          ],
+          "director": [
+            "Fernando Meirelles",
+            "Kátia Lund"
+          ],
+          "language": [
+            "Portuguese"
+          ],
+          "year": 2002
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q220741&oldid=2576435469",
+        "observedAt": "2026-11-30T20:23:18Z",
+        "revision": 2576435469
+      },
+      {
+        "id": "Q25188",
+        "name": "Inception",
+        "symbol": "I",
+        "fields": {
+          "country": [
+            "United Kingdom",
+            "United States"
+          ],
+          "genre": [
+            "heist film",
+            "science fiction film",
+            "thriller film",
+            "science fiction action film",
+            "adventure film"
+          ],
+          "language": [
+            "English",
+            "Japanese",
+            "French"
+          ],
+          "year": 2010
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q25188&oldid=2576301381",
+        "observedAt": "2026-11-30T09:18:22Z",
+        "revision": 2576301381
+      },
+      {
+        "id": "Q260379",
+        "name": "Hero",
+        "symbol": "H",
+        "fields": {
+          "country": [
+            "People's Republic of China"
+          ],
+          "genre": [
+            "martial arts film",
+            "action film",
+            "drama film"
+          ],
+          "director": [
+            "Zhang Yimou"
+          ],
+          "language": [
+            "Mandarin"
+          ],
+          "year": 2002
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q260379&oldid=2573853238",
+        "observedAt": "2026-11-22T21:32:19Z",
+        "revision": 2573853238
+      },
+      {
+        "id": "Q273978",
+        "name": "Crouching Tiger, Hidden Dragon",
+        "symbol": "CTHD",
+        "fields": {
+          "country": [
+            "United States",
+            "Taiwan",
+            "Hong Kong",
+            "People's Republic of China"
+          ],
+          "genre": [
+            "romance film",
+            "fantasy film",
+            "martial arts film",
+            "action film",
+            "adventure film"
+          ],
+          "director": [
+            "Ang Lee"
+          ],
+          "language": [
+            "Chinese",
+            "Standard Chinese",
+            "Mandarin"
+          ],
+          "year": 2000
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q273978&oldid=2576437958",
+        "observedAt": "2026-11-30T20:31:34Z",
+        "revision": 2576437958
+      },
+      {
+        "id": "Q27959455",
+        "name": "Roma",
+        "symbol": "R",
+        "fields": {
+          "country": [
+            "United States",
+            "Mexico"
+          ],
+          "genre": [
+            "drama film"
+          ],
+          "director": [
+            "Alfonso Cuarón"
+          ],
+          "language": [
+            "Spanish",
+            "Mixtec"
+          ],
+          "year": 2018
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q27959455&oldid=2573891657",
+        "observedAt": "2026-11-23T00:36:24Z",
+        "revision": 2573891657
+      },
+      {
+        "id": "Q29011",
+        "name": "Howl's Moving Castle",
+        "symbol": "HMC",
+        "fields": {
+          "country": [
+            "Japan"
+          ],
+          "genre": [
+            "fantasy film",
+            "fantasy anime and manga",
+            "adventure film",
+            "science fiction film",
+            "drama film"
+          ],
+          "director": [
+            "Hayao Miyazaki"
+          ],
+          "language": [
+            "Japanese"
+          ],
+          "year": 2004
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q29011&oldid=2568136635",
+        "observedAt": "2026-11-12T02:03:39Z",
+        "revision": 2568136635
+      },
+      {
+        "id": "Q36479",
+        "name": "The Lion King",
+        "symbol": "TLK",
+        "fields": {
+          "country": [
+            "United States"
+          ],
+          "genre": [
+            "musical film",
+            "drama film",
+            "adventure film",
+            "family film"
+          ],
+          "director": [
+            "Roger Allers",
+            "Rob Minkoff"
+          ],
+          "language": [
+            "English"
+          ],
+          "year": 1994
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q36479&oldid=2576836847",
+        "observedAt": "2026-12-02T01:33:16Z",
+        "revision": 2576836847
+      },
+      {
+        "id": "Q39571",
+        "name": "My Neighbor Totoro",
+        "symbol": "MNT",
+        "fields": {
+          "country": [
+            "Japan"
+          ],
+          "genre": [
+            "fantasy film",
+            "drama film",
+            "children's film",
+            "supernatural film"
+          ],
+          "director": [
+            "Hayao Miyazaki"
+          ],
+          "language": [
+            "Japanese"
+          ],
+          "year": 1988
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q39571&oldid=2571115281",
+        "observedAt": "2026-11-17T22:37:02Z",
+        "revision": 2571115281
+      },
+      {
+        "id": "Q464032",
+        "name": "Cinema Paradiso",
+        "symbol": "CP",
+        "fields": {
+          "country": [
+            "France",
+            "Italy"
+          ],
+          "genre": [
+            "coming-of-age film",
+            "drama film"
+          ],
+          "director": [
+            "Giuseppe Tornatore"
+          ],
+          "language": [
+            "Italian"
+          ],
+          "year": 1988
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q464032&oldid=2576440805",
+        "observedAt": "2026-11-30T20:40:16Z",
+        "revision": 2576440805
+      },
+      {
+        "id": "Q484048",
+        "name": "Amélie",
+        "symbol": "A",
+        "fields": {
+          "country": [
+            "France"
+          ],
+          "genre": [
+            "romantic comedy film",
+            "comedy film",
+            "drama film",
+            "magic realist film"
+          ],
+          "director": [
+            "Jean-Pierre Jeunet"
+          ],
+          "language": [
+            "French"
+          ],
+          "year": 2001
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q484048&oldid=2570980142",
+        "observedAt": "2026-11-17T17:13:53Z",
+        "revision": 2570980142
+      },
+      {
+        "id": "Q488222",
+        "name": "The Host",
+        "symbol": "TH",
+        "fields": {
+          "country": [
+            "South Korea"
+          ],
+          "genre": [
+            "horror film",
+            "science fiction film",
+            "kaiju",
+            "comedy film",
+            "drama film"
+          ],
+          "director": [
+            "Bong Joon-ho"
+          ],
+          "language": [
+            "Korean"
+          ],
+          "year": 2006
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q488222&oldid=2567939148",
+        "observedAt": "2026-11-11T11:54:44Z",
+        "revision": 2567939148
+      },
+      {
+        "id": "Q5815826",
+        "name": "Coco",
+        "symbol": "C",
+        "fields": {
+          "country": [
+            "United States",
+            "Mexico"
+          ],
+          "genre": [
+            "musical film",
+            "fantasy film",
+            "adventure film",
+            "detective film",
+            "family film"
+          ],
+          "director": [
+            "Lee Unkrich",
+            "Adrian Molina"
+          ],
+          "language": [
+            "English",
+            "Spanish"
+          ],
+          "year": 2017
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q5815826&oldid=2571030101",
+        "observedAt": "2026-11-17T19:06:15Z",
+        "revision": 2571030101
+      },
+      {
+        "id": "Q595",
+        "name": "The Intouchables",
+        "symbol": "TI",
+        "fields": {
+          "country": [
+            "France"
+          ],
+          "genre": [
+            "comedy film",
+            "biographical film",
+            "drama film"
+          ],
+          "director": [
+            "Olivier Nakache",
+            "Éric Toledano"
+          ],
+          "language": [
+            "French"
+          ],
+          "year": 2011
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q595&oldid=2564702791",
+        "observedAt": "2026-11-04T13:18:48Z",
+        "revision": 2564702791
+      },
+      {
+        "id": "Q61448040",
+        "name": "Parasite",
+        "symbol": "P",
+        "fields": {
+          "country": [
+            "South Korea"
+          ],
+          "genre": [
+            "comedy drama",
+            "black comedy",
+            "thriller film"
+          ],
+          "director": [
+            "Bong Joon-ho"
+          ],
+          "language": [
+            "Korean"
+          ],
+          "year": 2019
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q61448040&oldid=2573491154",
+        "observedAt": "2026-11-22T04:11:01Z",
+        "revision": 2573491154
+      },
+      {
+        "id": "Q83808444",
+        "name": "Everything Everywhere All at Once",
+        "symbol": "EEAAO",
+        "fields": {
+          "country": [
+            "United States"
+          ],
+          "genre": [
+            "science fiction film",
+            "action film",
+            "comedy drama",
+            "absurdist fiction",
+            "martial arts film"
+          ],
+          "director": [
+            "Dan Kwan",
+            "Daniel Scheinert"
+          ],
+          "language": [
+            "English",
+            "Mandarin",
+            "Cantonese"
+          ],
+          "year": 2022
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q83808444&oldid=2576031064",
+        "observedAt": "2026-11-29T10:47:33Z",
+        "revision": 2576031064
+      }
+    ],
+    "sports": [
+      {
+        "id": "Q10132",
+        "name": "Rafael Nadal",
+        "symbol": "RN",
+        "fields": {
+          "country": [
+            "Spain"
+          ],
+          "sport": [
+            "tennis"
+          ],
+          "birthplace": [
+            "Manacor"
+          ],
+          "year": 1986
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q10132&oldid=2576389334",
+        "observedAt": "2026-11-30T17:15:49Z",
+        "revision": 2576389334
+      },
+      {
+        "id": "Q10490",
+        "name": "Ayrton Senna",
+        "symbol": "AS",
+        "fields": {
+          "country": [
+            "Brazil"
+          ],
+          "sport": [
+            "auto racing"
+          ],
+          "birthplace": [
+            "maternity hospital of São Paulo"
+          ],
+          "year": 1960
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q10490&oldid=2574688206",
+        "observedAt": "2026-11-25T04:01:14Z",
+        "revision": 2574688206
+      },
+      {
+        "id": "Q11459",
+        "name": "Serena Williams",
+        "symbol": "SW",
+        "fields": {
+          "country": [
+            "United States"
+          ],
+          "sport": [
+            "tennis"
+          ],
+          "birthplace": [
+            "Saginaw"
+          ],
+          "year": 1981
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q11459&oldid=2577052372",
+        "observedAt": "2026-12-02T18:38:17Z",
+        "revision": 2577052372
+      },
+      {
+        "id": "Q11571",
+        "name": "Cristiano Ronaldo",
+        "symbol": "CR",
+        "fields": {
+          "country": [
+            "Portugal"
+          ],
+          "sport": [
+            "association football"
+          ],
+          "position": [
+            "wing half",
+            "forward"
+          ],
+          "birthplace": [
+            "Hospital Dr. Nélio Mendonça"
+          ],
+          "year": 1985
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q11571&oldid=2576917219",
+        "observedAt": "2026-12-02T07:42:00Z",
+        "revision": 2576917219
+      },
+      {
+        "id": "Q11578",
+        "name": "Venus Williams",
+        "symbol": "VW",
+        "fields": {
+          "country": [
+            "United States"
+          ],
+          "sport": [
+            "tennis"
+          ],
+          "birthplace": [
+            "Lynwood"
+          ],
+          "year": 1980
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q11578&oldid=2576676683",
+        "observedAt": "2026-12-01T14:29:57Z",
+        "revision": 2576676683
+      },
+      {
+        "id": "Q11662",
+        "name": "Steffi Graf",
+        "symbol": "SG",
+        "fields": {
+          "country": [
+            "Germany"
+          ],
+          "sport": [
+            "tennis"
+          ],
+          "birthplace": [
+            "Mannheim"
+          ],
+          "year": 1969
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q11662&oldid=2576679179",
+        "observedAt": "2026-12-01T14:38:24Z",
+        "revision": 2576679179
+      },
+      {
+        "id": "Q1189",
+        "name": "Usain Bolt",
+        "symbol": "UB",
+        "fields": {
+          "country": [
+            "Jamaica"
+          ],
+          "sport": [
+            "athletics"
+          ],
+          "birthplace": [
+            "Sherwood Content"
+          ],
+          "year": 1986
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q1189&oldid=2576839510",
+        "observedAt": "2026-12-02T01:44:39Z",
+        "revision": 2576839510
+      },
+      {
+        "id": "Q12897",
+        "name": "Pelé",
+        "symbol": "P",
+        "fields": {
+          "country": [
+            "Brazil"
+          ],
+          "sport": [
+            "association football"
+          ],
+          "position": [
+            "forward",
+            "midfielder"
+          ],
+          "birthplace": [
+            "Três Corações"
+          ],
+          "year": 1940
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q12897&oldid=2573799725",
+        "observedAt": "2026-11-22T17:27:31Z",
+        "revision": 2573799725
+      },
+      {
+        "id": "Q1354960",
+        "name": "Mohamed Salah",
+        "symbol": "MS",
+        "fields": {
+          "country": [
+            "Egypt"
+          ],
+          "sport": [
+            "association football"
+          ],
+          "position": [
+            "wing half",
+            "forward",
+            "winger"
+          ],
+          "birthplace": [
+            "Nagrig"
+          ],
+          "year": 1992
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q1354960&oldid=2576838937",
+        "observedAt": "2026-12-02T01:42:35Z",
+        "revision": 2576838937
+      },
+      {
+        "id": "Q137374",
+        "name": "Katie Ledecky",
+        "symbol": "KL",
+        "fields": {
+          "country": [
+            "United States"
+          ],
+          "sport": [
+            "competitive swimming"
+          ],
+          "birthplace": [
+            "Washington, D.C."
+          ],
+          "year": 1997
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q137374&oldid=2572433917",
+        "observedAt": "2026-11-20T04:36:03Z",
+        "revision": 2572433917
+      },
+      {
+        "id": "Q1671",
+        "name": "Mo Farah",
+        "symbol": "MF",
+        "fields": {
+          "country": [
+            "United Kingdom"
+          ],
+          "sport": [
+            "athletics"
+          ],
+          "birthplace": [
+            "Gobalka Gabiley",
+            "Mogadishu"
+          ],
+          "year": 1983
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q1671&oldid=2575007258",
+        "observedAt": "2026-11-26T03:05:43Z",
+        "revision": 2575007258
+      },
+      {
+        "id": "Q171500",
+        "name": "Haile Gebrselassie",
+        "symbol": "HG",
+        "fields": {
+          "country": [
+            "Ethiopia"
+          ],
+          "sport": [
+            "athletics",
+            "road running",
+            "marathon",
+            "half marathon"
+          ],
+          "birthplace": [
+            "Assela"
+          ],
+          "year": 1973
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q171500&oldid=2577141167",
+        "observedAt": "2026-12-02T23:44:40Z",
+        "revision": 2577141167
+      },
+      {
+        "id": "Q17466583",
+        "name": "Naomi Osaka",
+        "symbol": "NO",
+        "fields": {
+          "country": [
+            "Japan"
+          ],
+          "sport": [
+            "tennis"
+          ],
+          "birthplace": [
+            "Chūō-ku"
+          ],
+          "year": 1997
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q17466583&oldid=2571869966",
+        "observedAt": "2026-11-19T06:16:45Z",
+        "revision": 2571869966
+      },
+      {
+        "id": "Q17747951",
+        "name": "Asisat Oshoala",
+        "symbol": "AO",
+        "fields": {
+          "country": [
+            "Nigeria"
+          ],
+          "sport": [
+            "association football"
+          ],
+          "position": [
+            "forward"
+          ],
+          "birthplace": [
+            "Ikorodu"
+          ],
+          "year": 1994
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q17747951&oldid=2576710351",
+        "observedAt": "2026-12-01T16:29:30Z",
+        "revision": 2576710351
+      },
+      {
+        "id": "Q222086",
+        "name": "Mia Hamm",
+        "symbol": "MH",
+        "fields": {
+          "country": [
+            "United States"
+          ],
+          "sport": [
+            "association football"
+          ],
+          "position": [
+            "forward"
+          ],
+          "birthplace": [
+            "Selma"
+          ],
+          "year": 1972
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q222086&oldid=2576239375",
+        "observedAt": "2026-11-30T02:42:56Z",
+        "revision": 2576239375
+      },
+      {
+        "id": "Q228616",
+        "name": "Marta",
+        "symbol": "M",
+        "fields": {
+          "country": [
+            "Brazil"
+          ],
+          "sport": [
+            "association football"
+          ],
+          "position": [
+            "forward"
+          ],
+          "birthplace": [
+            "Dois Riachos"
+          ],
+          "year": 1986
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q228616&oldid=2575572328",
+        "observedAt": "2026-11-27T20:08:25Z",
+        "revision": 2575572328
+      },
+      {
+        "id": "Q240726",
+        "name": "Diana Taurasi",
+        "symbol": "DT",
+        "fields": {
+          "country": [
+            "United States",
+            "Italy"
+          ],
+          "sport": [
+            "basketball"
+          ],
+          "position": [
+            "shooting guard",
+            "point guard",
+            "small forward"
+          ],
+          "birthplace": [
+            "Glendale"
+          ],
+          "year": 1982
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q240726&oldid=2570267052",
+        "observedAt": "2026-11-16T09:31:48Z",
+        "revision": 2570267052
+      },
+      {
+        "id": "Q260725",
+        "name": "Megan Rapinoe",
+        "symbol": "MR",
+        "fields": {
+          "country": [
+            "United States"
+          ],
+          "sport": [
+            "association football"
+          ],
+          "position": [
+            "wing half",
+            "midfielder"
+          ],
+          "birthplace": [
+            "Redding"
+          ],
+          "year": 1985
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q260725&oldid=2574894168",
+        "observedAt": "2026-11-25T18:25:42Z",
+        "revision": 2574894168
+      },
+      {
+        "id": "Q33228",
+        "name": "Nadia Comăneci",
+        "symbol": "NC",
+        "fields": {
+          "country": [
+            "Romania",
+            "United States"
+          ],
+          "sport": [
+            "artistic gymnastics"
+          ],
+          "birthplace": [
+            "Onești"
+          ],
+          "year": 1961
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q33228&oldid=2576031705",
+        "observedAt": "2026-11-29T10:50:18Z",
+        "revision": 2576031705
+      },
+      {
+        "id": "Q36159",
+        "name": "LeBron James",
+        "symbol": "LJ",
+        "fields": {
+          "country": [
+            "United States"
+          ],
+          "sport": [
+            "basketball"
+          ],
+          "position": [
+            "power forward",
+            "small forward",
+            "point forward",
+            "point guard"
+          ],
+          "birthplace": [
+            "Akron"
+          ],
+          "year": 1984
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q36159&oldid=2576864529",
+        "observedAt": "2026-12-02T03:41:03Z",
+        "revision": 2576864529
+      },
+      {
+        "id": "Q39562",
+        "name": "Michael Phelps",
+        "symbol": "MP",
+        "fields": {
+          "country": [
+            "United States"
+          ],
+          "sport": [
+            "competitive swimming"
+          ],
+          "birthplace": [
+            "Baltimore",
+            "Towson"
+          ],
+          "year": 1985
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q39562&oldid=2575006519",
+        "observedAt": "2026-11-26T03:02:10Z",
+        "revision": 2575006519
+      },
+      {
+        "id": "Q48892",
+        "name": "Didier Drogba",
+        "symbol": "DD",
+        "fields": {
+          "country": [
+            "Ivory Coast",
+            "France"
+          ],
+          "sport": [
+            "association football"
+          ],
+          "position": [
+            "forward"
+          ],
+          "birthplace": [
+            "Abidjan"
+          ],
+          "year": 1978
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q48892&oldid=2575711749",
+        "observedAt": "2026-11-28T07:31:39Z",
+        "revision": 2575711749
+      },
+      {
+        "id": "Q5793",
+        "name": "Shelly-Ann Fraser-Pryce",
+        "symbol": "SF",
+        "fields": {
+          "country": [
+            "Jamaica"
+          ],
+          "sport": [
+            "athletics"
+          ],
+          "birthplace": [
+            "Kingston"
+          ],
+          "year": 1986
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q5793&oldid=2570099514",
+        "observedAt": "2026-11-16T01:49:14Z",
+        "revision": 2570099514
+      },
+      {
+        "id": "Q5799",
+        "name": "Allyson Felix",
+        "symbol": "AF",
+        "fields": {
+          "country": [
+            "United States"
+          ],
+          "sport": [
+            "athletics"
+          ],
+          "birthplace": [
+            "Los Angeles"
+          ],
+          "year": 1985
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q5799&oldid=2573211127",
+        "observedAt": "2026-11-21T13:14:57Z",
+        "revision": 2573211127
+      },
+      {
+        "id": "Q605817",
+        "name": "Jay-Jay Okocha",
+        "symbol": "JO",
+        "fields": {
+          "country": [
+            "Nigeria"
+          ],
+          "sport": [
+            "association football"
+          ],
+          "position": [
+            "attacking midfielder"
+          ],
+          "birthplace": [
+            "Enugu"
+          ],
+          "year": 1973
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q605817&oldid=2575720804",
+        "observedAt": "2026-11-28T08:27:10Z",
+        "revision": 2575720804
+      },
+      {
+        "id": "Q615",
+        "name": "Lionel Messi",
+        "symbol": "LM",
+        "fields": {
+          "country": [
+            "Argentina",
+            "Spain",
+            "Italy"
+          ],
+          "sport": [
+            "association football"
+          ],
+          "position": [
+            "forward",
+            "midfielder"
+          ],
+          "birthplace": [
+            "Rosario"
+          ],
+          "year": 1987
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q615&oldid=2576837974",
+        "observedAt": "2026-12-02T01:39:16Z",
+        "revision": 2576837974
+      },
+      {
+        "id": "Q7520267",
+        "name": "Simone Biles",
+        "symbol": "SB",
+        "fields": {
+          "country": [
+            "United States",
+            "Belize"
+          ],
+          "sport": [
+            "artistic gymnastics"
+          ],
+          "birthplace": [
+            "Columbus"
+          ],
+          "year": 1997
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q7520267&oldid=2576837539",
+        "observedAt": "2026-12-02T01:37:42Z",
+        "revision": 2576837539
+      },
+      {
+        "id": "Q9119",
+        "name": "Kenenisa Bekele",
+        "symbol": "KB",
+        "fields": {
+          "country": [
+            "Ethiopia"
+          ],
+          "sport": [
+            "athletics"
+          ],
+          "birthplace": [
+            "Bekoji"
+          ],
+          "year": 1982
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q9119&oldid=2569214659",
+        "observedAt": "2026-11-14T13:49:35Z",
+        "revision": 2569214659
+      },
+      {
+        "id": "Q9124",
+        "name": "Eliud Kipchoge",
+        "symbol": "EK",
+        "fields": {
+          "country": [
+            "Kenya"
+          ],
+          "sport": [
+            "athletics"
+          ],
+          "birthplace": [
+            "Kapsisiywa"
+          ],
+          "year": 1984
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q9124&oldid=2571859416",
+        "observedAt": "2026-11-19T05:52:30Z",
+        "revision": 2571859416
+      },
+      {
+        "id": "Q9673",
+        "name": "Lewis Hamilton",
+        "symbol": "LH",
+        "fields": {
+          "country": [
+            "United Kingdom"
+          ],
+          "sport": [
+            "auto racing",
+            "Formula One"
+          ],
+          "birthplace": [
+            "Stevenage"
+          ],
+          "year": 1985
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q9673&oldid=2576838183",
+        "observedAt": "2026-12-02T01:39:58Z",
+        "revision": 2576838183
+      }
+    ],
+    "general": [
+      {
+        "id": "Q1028",
+        "name": "Morocco",
+        "symbol": "MA",
+        "fields": {
+          "continent": [
+            "Africa"
+          ],
+          "capital": [
+            "Rabat"
+          ],
+          "currency": [
+            "Moroccan dirham"
+          ],
+          "language": [
+            "Arabic",
+            "Standard Moroccan Tamazight"
+          ],
+          "area": 446550
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q1028&oldid=2576186526",
+        "observedAt": "2026-11-29T22:11:25Z",
+        "revision": 2576186526
+      },
+      {
+        "id": "Q1033",
+        "name": "Nigeria",
+        "symbol": "NG",
+        "fields": {
+          "continent": [
+            "Africa"
+          ],
+          "capital": [
+            "Abuja"
+          ],
+          "currency": [
+            "naira"
+          ],
+          "language": [
+            "English"
+          ],
+          "area": 923768
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q1033&oldid=2576185866",
+        "observedAt": "2026-11-29T22:09:21Z",
+        "revision": 2576185866
+      },
+      {
+        "id": "Q1041",
+        "name": "Senegal",
+        "symbol": "SN",
+        "fields": {
+          "continent": [
+            "Africa"
+          ],
+          "capital": [
+            "Dakar"
+          ],
+          "currency": [
+            "West African CFA franc"
+          ],
+          "language": [
+            "French",
+            "Wolof",
+            "Badyara",
+            "Balanta"
+          ],
+          "area": 196722
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q1041&oldid=2575372114",
+        "observedAt": "2026-11-27T03:58:09Z",
+        "revision": 2575372114
+      },
+      {
+        "id": "Q114",
+        "name": "Kenya",
+        "symbol": "KE",
+        "fields": {
+          "continent": [
+            "Africa"
+          ],
+          "capital": [
+            "Nairobi"
+          ],
+          "currency": [
+            "Kenyan shilling"
+          ],
+          "language": [
+            "Swahili",
+            "English"
+          ],
+          "area": 581309
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q114&oldid=2575366219",
+        "observedAt": "2026-11-27T03:34:24Z",
+        "revision": 2575366219
+      },
+      {
+        "id": "Q115",
+        "name": "Ethiopia",
+        "symbol": "ET",
+        "fields": {
+          "continent": [
+            "Africa"
+          ],
+          "capital": [
+            "Addis Ababa"
+          ],
+          "currency": [
+            "bir"
+          ],
+          "language": [
+            "Amharic"
+          ],
+          "area": 1129819
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q115&oldid=2575355226",
+        "observedAt": "2026-11-27T02:48:42Z",
+        "revision": 2575355226
+      },
+      {
+        "id": "Q117",
+        "name": "Ghana",
+        "symbol": "GH",
+        "fields": {
+          "continent": [
+            "Africa"
+          ],
+          "capital": [
+            "Accra"
+          ],
+          "currency": [
+            "Ghana cedi"
+          ],
+          "language": [
+            "English"
+          ],
+          "area": 238535
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q117&oldid=2576359272",
+        "observedAt": "2026-11-30T14:28:10Z",
+        "revision": 2576359272
+      },
+      {
+        "id": "Q142",
+        "name": "France",
+        "symbol": "FR",
+        "fields": {
+          "capital": [
+            "Paris"
+          ],
+          "currency": [
+            "euro"
+          ],
+          "language": [
+            "French"
+          ],
+          "area": 643801
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q142&oldid=2575399856",
+        "observedAt": "2026-11-27T06:05:02Z",
+        "revision": 2575399856
+      },
+      {
+        "id": "Q155",
+        "name": "Brazil",
+        "symbol": "BR",
+        "fields": {
+          "continent": [
+            "South America"
+          ],
+          "capital": [
+            "Brasília"
+          ],
+          "currency": [
+            "Brazilian real"
+          ],
+          "language": [
+            "Portuguese"
+          ],
+          "area": 8509361
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q155&oldid=2575643146",
+        "observedAt": "2026-11-28T02:00:17Z",
+        "revision": 2575643146
+      },
+      {
+        "id": "Q16",
+        "name": "Canada",
+        "symbol": "CA",
+        "fields": {
+          "continent": [
+            "North America"
+          ],
+          "capital": [
+            "Ottawa"
+          ],
+          "currency": [
+            "Canadian dollar"
+          ],
+          "language": [
+            "English",
+            "French"
+          ],
+          "area": 9984670
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q16&oldid=2575657842",
+        "observedAt": "2026-11-28T02:56:59Z",
+        "revision": 2575657842
+      },
+      {
+        "id": "Q17",
+        "name": "Japan",
+        "symbol": "JP",
+        "fields": {
+          "continent": [
+            "Asia"
+          ],
+          "capital": [
+            "Tokyo"
+          ],
+          "currency": [
+            "yen"
+          ],
+          "language": [
+            "Japanese"
+          ],
+          "area": 377974
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q17&oldid=2576846759",
+        "observedAt": "2026-12-02T02:22:33Z",
+        "revision": 2576846759
+      },
+      {
+        "id": "Q183",
+        "name": "Germany",
+        "symbol": "DE",
+        "fields": {
+          "continent": [
+            "Europe"
+          ],
+          "currency": [
+            "euro"
+          ],
+          "language": [
+            "German"
+          ],
+          "area": 357588
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q183&oldid=2575396734",
+        "observedAt": "2026-11-27T05:52:58Z",
+        "revision": 2575396734
+      },
+      {
+        "id": "Q20",
+        "name": "Norway",
+        "symbol": "NO",
+        "fields": {
+          "currency": [
+            "Norwegian krone"
+          ],
+          "language": [
+            "Bokmål",
+            "Sámi",
+            "Nynorsk",
+            "Norwegian"
+          ],
+          "area": 385207
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q20&oldid=2575898308",
+        "observedAt": "2026-11-28T22:43:11Z",
+        "revision": 2575898308
+      },
+      {
+        "id": "Q252",
+        "name": "Indonesia",
+        "symbol": "ID",
+        "fields": {
+          "continent": [
+            "Asia"
+          ],
+          "capital": [
+            "Jakarta"
+          ],
+          "currency": [
+            "rupiah"
+          ],
+          "language": [
+            "Indonesian"
+          ],
+          "area": 1916907
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q252&oldid=2576847362",
+        "observedAt": "2026-12-02T02:26:39Z",
+        "revision": 2576847362
+      },
+      {
+        "id": "Q258",
+        "name": "South Africa",
+        "symbol": "ZA",
+        "fields": {
+          "continent": [
+            "Africa"
+          ],
+          "currency": [
+            "rand"
+          ],
+          "language": [
+            "English",
+            "Afrikaans",
+            "Southern Ndebele",
+            "Northern Sotho",
+            "Sesotho"
+          ],
+          "area": 1220813
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q258&oldid=2576847607",
+        "observedAt": "2026-12-02T02:28:17Z",
+        "revision": 2576847607
+      },
+      {
+        "id": "Q262",
+        "name": "Algeria",
+        "symbol": "DZ",
+        "fields": {
+          "continent": [
+            "Africa"
+          ],
+          "capital": [
+            "Algiers"
+          ],
+          "currency": [
+            "Algerian dinar"
+          ],
+          "language": [
+            "Arabic",
+            "Standard Algerian Berber"
+          ],
+          "area": 2381741
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q262&oldid=2576867814",
+        "observedAt": "2026-12-02T03:53:48Z",
+        "revision": 2576867814
+      },
+      {
+        "id": "Q298",
+        "name": "Chile",
+        "symbol": "CL",
+        "fields": {
+          "continent": [
+            "South America"
+          ],
+          "capital": [
+            "Santiago"
+          ],
+          "currency": [
+            "Chilean peso"
+          ],
+          "language": [
+            "Spanish"
+          ],
+          "area": 756102
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q298&oldid=2575661847",
+        "observedAt": "2026-11-28T03:10:14Z",
+        "revision": 2575661847
+      },
+      {
+        "id": "Q33",
+        "name": "Finland",
+        "symbol": "FI",
+        "fields": {
+          "continent": [
+            "Europe"
+          ],
+          "capital": [
+            "Helsinki"
+          ],
+          "currency": [
+            "euro"
+          ],
+          "language": [
+            "Finnish",
+            "Swedish"
+          ],
+          "area": 338478
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q33&oldid=2576846946",
+        "observedAt": "2026-12-02T02:23:45Z",
+        "revision": 2576846946
+      },
+      {
+        "id": "Q334",
+        "name": "Singapore",
+        "symbol": "SG",
+        "fields": {
+          "continent": [
+            "Asia"
+          ],
+          "capital": [
+            "Singapore"
+          ],
+          "currency": [
+            "Singapore dollar"
+          ],
+          "language": [
+            "English",
+            "Malay",
+            "Standard Chinese",
+            "Tamil"
+          ],
+          "area": 719
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q334&oldid=2575642551",
+        "observedAt": "2026-11-28T01:57:00Z",
+        "revision": 2575642551
+      },
+      {
+        "id": "Q34",
+        "name": "Sweden",
+        "symbol": "SE",
+        "fields": {
+          "continent": [
+            "Europe"
+          ],
+          "capital": [
+            "Stockholm"
+          ],
+          "currency": [
+            "Swedish krona"
+          ],
+          "language": [
+            "Swedish"
+          ],
+          "area": 447425
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q34&oldid=2576185445",
+        "observedAt": "2026-11-29T22:07:42Z",
+        "revision": 2576185445
+      },
+      {
+        "id": "Q36",
+        "name": "Poland",
+        "symbol": "PL",
+        "fields": {
+          "continent": [
+            "Europe"
+          ],
+          "capital": [
+            "Warsaw"
+          ],
+          "currency": [
+            "złoty"
+          ],
+          "language": [
+            "Polish"
+          ],
+          "area": 312683
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q36&oldid=2576624565",
+        "observedAt": "2026-12-01T10:49:49Z",
+        "revision": 2576624565
+      },
+      {
+        "id": "Q38",
+        "name": "Italy",
+        "symbol": "IT",
+        "fields": {
+          "continent": [
+            "Europe"
+          ],
+          "capital": [
+            "Rome"
+          ],
+          "currency": [
+            "euro"
+          ],
+          "language": [
+            "Italian"
+          ],
+          "area": 302068
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q38&oldid=2576847415",
+        "observedAt": "2026-12-02T02:27:00Z",
+        "revision": 2576847415
+      },
+      {
+        "id": "Q408",
+        "name": "Australia",
+        "symbol": "AU",
+        "fields": {
+          "continent": [
+            "Oceania"
+          ],
+          "capital": [
+            "Canberra"
+          ],
+          "currency": [
+            "Australian dollar"
+          ],
+          "language": [
+            "English"
+          ],
+          "area": 7688287
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q408&oldid=2575767990",
+        "observedAt": "2026-11-28T12:21:06Z",
+        "revision": 2575767990
+      },
+      {
+        "id": "Q414",
+        "name": "Argentina",
+        "symbol": "AR",
+        "fields": {
+          "continent": [
+            "South America"
+          ],
+          "capital": [
+            "Buenos Aires"
+          ],
+          "currency": [
+            "Argentine convertible peso"
+          ],
+          "language": [
+            "Spanish"
+          ],
+          "area": 2780085
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q414&oldid=2575899406",
+        "observedAt": "2026-11-28T22:48:38Z",
+        "revision": 2575899406
+      },
+      {
+        "id": "Q419",
+        "name": "Peru",
+        "symbol": "PE",
+        "fields": {
+          "continent": [
+            "South America"
+          ],
+          "capital": [
+            "Lima"
+          ],
+          "currency": [
+            "Nuevo sol"
+          ],
+          "language": [
+            "Spanish",
+            "Aymara",
+            "Quechua"
+          ],
+          "area": 1285216
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q419&oldid=2575899418",
+        "observedAt": "2026-11-28T22:48:40Z",
+        "revision": 2575899418
+      },
+      {
+        "id": "Q664",
+        "name": "New Zealand",
+        "symbol": "NZ",
+        "fields": {
+          "continent": [
+            "Oceania"
+          ],
+          "capital": [
+            "Wellington"
+          ],
+          "currency": [
+            "New Zealand dollar"
+          ],
+          "language": [
+            "Māori",
+            "New Zealand Sign Language",
+            "English"
+          ],
+          "area": 268021
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q664&oldid=2576118905",
+        "observedAt": "2026-11-29T16:44:20Z",
+        "revision": 2576118905
+      },
+      {
+        "id": "Q668",
+        "name": "India",
+        "symbol": "IN",
+        "fields": {
+          "continent": [
+            "Asia"
+          ],
+          "capital": [
+            "New Delhi"
+          ],
+          "currency": [
+            "Indian rupee"
+          ],
+          "language": [
+            "Hindi",
+            "English"
+          ],
+          "area": 3287593
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q668&oldid=2576847320",
+        "observedAt": "2026-12-02T02:26:22Z",
+        "revision": 2576847320
+      },
+      {
+        "id": "Q711",
+        "name": "Mongolia",
+        "symbol": "MN",
+        "fields": {
+          "continent": [
+            "Asia"
+          ],
+          "capital": [
+            "Ulaanbaatar"
+          ],
+          "currency": [
+            "Mongolian tögrög"
+          ],
+          "language": [
+            "Mongolian"
+          ],
+          "area": 1564116
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q711&oldid=2575393838",
+        "observedAt": "2026-11-27T05:38:25Z",
+        "revision": 2575393838
+      },
+      {
+        "id": "Q739",
+        "name": "Colombia",
+        "symbol": "CO",
+        "fields": {
+          "continent": [
+            "South America"
+          ],
+          "capital": [
+            "Bogotá"
+          ],
+          "currency": [
+            "Colombian peso"
+          ],
+          "language": [
+            "Spanish"
+          ],
+          "area": 1141748
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q739&oldid=2576847772",
+        "observedAt": "2026-12-02T02:29:16Z",
+        "revision": 2576847772
+      },
+      {
+        "id": "Q766",
+        "name": "Jamaica",
+        "symbol": "JM",
+        "fields": {
+          "continent": [
+            "North America"
+          ],
+          "capital": [
+            "Kingston"
+          ],
+          "currency": [
+            "Jamaican dollar"
+          ],
+          "language": [
+            "English",
+            "Jamaican Patois"
+          ],
+          "area": 10992
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q766&oldid=2576365690",
+        "observedAt": "2026-11-30T14:59:27Z",
+        "revision": 2576365690
+      },
+      {
+        "id": "Q77",
+        "name": "Uruguay",
+        "symbol": "UY",
+        "fields": {
+          "continent": [
+            "South America"
+          ],
+          "capital": [
+            "Montevideo"
+          ],
+          "currency": [
+            "Uruguayan peso"
+          ],
+          "area": 176215
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q77&oldid=2576188192",
+        "observedAt": "2026-11-29T22:16:33Z",
+        "revision": 2576188192
+      },
+      {
+        "id": "Q79",
+        "name": "Egypt",
+        "symbol": "EG",
+        "fields": {
+          "continent": [
+            "Africa"
+          ],
+          "capital": [
+            "Cairo"
+          ],
+          "currency": [
+            "Egyptian pound"
+          ],
+          "language": [
+            "Arabic"
+          ],
+          "area": 1010408
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q79&oldid=2575400276",
+        "observedAt": "2026-11-27T06:10:24Z",
+        "revision": 2575400276
+      },
+      {
+        "id": "Q833",
+        "name": "Malaysia",
+        "symbol": "MY",
+        "fields": {
+          "continent": [
+            "Asia"
+          ],
+          "capital": [
+            "Kuala Lumpur"
+          ],
+          "currency": [
+            "Malaysian ringgit"
+          ],
+          "language": [
+            "Malay"
+          ],
+          "area": 330803
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q833&oldid=2576847947",
+        "observedAt": "2026-12-02T02:30:22Z",
+        "revision": 2576847947
+      },
+      {
+        "id": "Q869",
+        "name": "Thailand",
+        "symbol": "TH",
+        "fields": {
+          "continent": [
+            "Asia"
+          ],
+          "capital": [
+            "Bangkok"
+          ],
+          "currency": [
+            "baht"
+          ],
+          "language": [
+            "Thai"
+          ],
+          "area": 513120
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q869&oldid=2576425148",
+        "observedAt": "2026-11-30T19:50:28Z",
+        "revision": 2576425148
+      },
+      {
+        "id": "Q881",
+        "name": "Vietnam",
+        "symbol": "VN",
+        "fields": {
+          "continent": [
+            "Asia"
+          ],
+          "capital": [
+            "Hanoi"
+          ],
+          "currency": [
+            "Vietnamese đồng"
+          ],
+          "language": [
+            "Vietnamese"
+          ],
+          "area": 331690
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q881&oldid=2575750300",
+        "observedAt": "2026-11-28T10:56:55Z",
+        "revision": 2575750300
+      },
+      {
+        "id": "Q884",
+        "name": "South Korea",
+        "symbol": "KR",
+        "fields": {
+          "continent": [
+            "Asia"
+          ],
+          "capital": [
+            "Seoul"
+          ],
+          "currency": [
+            "won"
+          ],
+          "language": [
+            "Korean",
+            "Korean Sign Language"
+          ],
+          "area": 100295
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q884&oldid=2576847688",
+        "observedAt": "2026-12-02T02:28:48Z",
+        "revision": 2576847688
+      },
+      {
+        "id": "Q928",
+        "name": "Philippines",
+        "symbol": "PH",
+        "fields": {
+          "continent": [
+            "Asia"
+          ],
+          "capital": [
+            "Manila"
+          ],
+          "currency": [
+            "Philippine peso"
+          ],
+          "language": [
+            "Filipino",
+            "English",
+            "Taglish"
+          ],
+          "area": 343448
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q928&oldid=2575656915",
+        "observedAt": "2026-11-28T02:53:17Z",
+        "revision": 2575656915
+      },
+      {
+        "id": "Q96",
+        "name": "Mexico",
+        "symbol": "MX",
+        "fields": {
+          "continent": [
+            "North America"
+          ],
+          "capital": [
+            "Mexico City"
+          ],
+          "currency": [
+            "peso"
+          ],
+          "language": [
+            "Spanish",
+            "Nahuatl",
+            "Yucatec Maya"
+          ],
+          "area": 1960647
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q96&oldid=2576848063",
+        "observedAt": "2026-12-02T02:31:02Z",
+        "revision": 2576848063
+      },
+      {
+        "id": "Q963",
+        "name": "Botswana",
+        "symbol": "BW",
+        "fields": {
+          "continent": [
+            "Africa"
+          ],
+          "capital": [
+            "Gaborone"
+          ],
+          "currency": [
+            "Botswana pula"
+          ],
+          "language": [
+            "English"
+          ],
+          "area": 581737
+        },
+        "sourceUrl": "https://www.wikidata.org/w/index.php?title=Q963&oldid=2575353459",
+        "observedAt": "2026-11-27T02:42:25Z",
+        "revision": 2575353459
+      }
+    ]
+  }
+}
