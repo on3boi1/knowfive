@@ -6,7 +6,7 @@ import {buildDeck,categoryAvailability,loadSnapshot,DataError} from '../data/ind
 import {weeklyRoute,runWeekly,initWeekly} from './weekly.ts';
 import type {PrivyEnv} from '../identity/privy.ts';
 
-export interface Env extends PrivyEnv {ARENA:DurableObjectNamespace;DB:D1Database;PUBLIC_ORIGIN:string;COINGECKO_PRO_API_KEY?:string;COINGECKO_MODE?:string;KNOWFIVE_ADMIN_TOKEN?:string}
+export interface Env extends PrivyEnv {JUDGE_DEMO_ENABLED?:string;ARENA:DurableObjectNamespace;DB:D1Database;PUBLIC_ORIGIN:string;COINGECKO_PRO_API_KEY?:string;COINGECKO_MODE?:string;KNOWFIVE_ADMIN_TOKEN?:string}
 const json=(value:unknown,status=200,headers?:Record<string,string>)=>Response.json(value,{status,headers:{'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff',...headers}});
 const stub=(env:Env)=>env.ARENA.get(env.ARENA.idFromName('arena-v1'));
 export default {
@@ -48,6 +48,7 @@ export class Arena {
     const cookie=(v:string,ttl:number)=>'kf_session='+v+'; Path=/; HttpOnly; SameSite=Lax; Max-Age='+Math.max(0,Math.floor(ttl/1000))+(local?'':'; Secure');
     if(p==='/api/meta'&&!post)return json({categories:categoryAvailability(this.env),privyAppId:this.env.PRIVY_APP_ID??'',publicRooms:store.one<{n:number}>("SELECT COUNT(*) n FROM rooms WHERE mode='public' AND phase='WAITING' AND deadline>?",now)!.n,rules:RULES});
     if(p.startsWith('/api/identity/'))return (await import('./identity.ts')).identity(p,post,b,actor,store,this.env);
+    if(p==='/api/bootstrap'&&!post)return json({session:session(actor),meta:{categories:categoryAvailability(this.env),privyAppId:this.env.PRIVY_APP_ID??'',rules:RULES}});
     if(p==='/api/me'&&!post)return json(session(actor));
     if(p==='/api/guest'&&post){
       if(actor)return json(session(actor));
@@ -90,6 +91,7 @@ export class Arena {
           const queued=b.mode==='public'&&store.one<{code:string}>("SELECT code FROM rooms WHERE mode='public' AND phase='WAITING' AND category=? AND capacity=? AND realm=? AND deadline>? ORDER BY rowid LIMIT 1",b.category,b.capacity,realm,now);
           room=queued?store.room(queued.code):lobby(randomBytes(5).toString('hex').toUpperCase(),b.mode as Mode,b.category,b.capacity as Capacity,realm,now);
         }
+        requireGame(categoryAvailability(this.env).some(c=>c.supported&&c.id===room.category),'This division is coming soon.',409);
         requireGame(room.deadline>now,'This invitation expired.',409);
         if(realm==='registered')for(const rival of room.seats){const count=store.one<{n:number}>('SELECT COUNT(*) n FROM results a JOIN results b ON a.code=b.code WHERE a.uid=? AND b.uid=? AND a.ranked=1 AND a.at>?',actor.id,rival.id,now-86400000)!.n;requireGame(count<RULES.pairLimit24h,'Daily repeat-opponent limit reached.',409);}
         addSeat(room,seat(actor.id,actor.name,!!actor.guest));
@@ -105,6 +107,7 @@ export class Arena {
     const actionHash=hash(JSON.stringify(b));
     const duplicate=()=>{const prev=store.one<{body:string}>('SELECT body FROM actions WHERE code=? AND uid=? AND key=?',code,actor.id,b.id);if(prev)requireGame(prev.body===actionHash,'Command already used.',409);return !!prev;};
     if(duplicate())return json(this.render(m,actor.id));
+    if(b.type==='ready')requireGame(categoryAvailability(this.env).some(c=>c.supported&&c.id===m.category),'This division is coming soon.',409);
     const deck=b.type==='ready'&&m.phase==='READY'&&m.seats.every(s=>s.id===actor.id||s.ready)?buildDeck(await loadSnapshot(m.category,this.env),m.capacity):undefined;
     const accepted=Date.now();m=this.tick(code,accepted);
     this.tx(()=>{if(duplicate())return;

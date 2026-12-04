@@ -1,3 +1,6 @@
+import {enrichProjectHistory} from './project-history.ts';
+import {eventAssets,eventCoins} from './events.ts';
+import {identityProfile,mergeProfile,providerImage,type IdentityProfile} from './identity-facts.ts';
 import type { CategoryId, DataEnvironment, FieldValue, Observation, Snapshot } from './types.ts';
 
 const HOUR = 3600000;
@@ -53,6 +56,9 @@ export function coinRows(body:unknown, now:number, nft=false):Observation[] {
     if(!nft && typeof fields.total_supply==='number' && fields.total_supply>0 && fields.supply<=fields.total_supply) fields.circulation=100*fields.supply/fields.total_supply;
     const asset:Observation={id,name,symbol:(symbol || name.split(/\s+/).map(w=>w[0]).join('').slice(0,6)).toUpperCase(), fields,
       observedAt:new Date(time).toISOString(),sourceUrl:'https://www.coingecko.com/en/'+(nft?'nft/':'coins/')+encodeURIComponent(id)};
+    const image=providerImage(typeof row.image==='string'?row.image:object(row.image).small_2x??object(row.image).small);
+    if(image)asset.image=image;
+    if(nft)mergeProfile(asset,identityProfile(row,true,new Date(now).toISOString()));
     const contract=label(row.contract_address,132);
     if(nft && contract) asset.contract=contract;
     seen.add(id);assets.push(asset);
@@ -69,7 +75,7 @@ function requester(key:string|undefined, endpoints:Set<string>) {
     for(let attempt=0;attempt<2;attempt++) {
       if(++calls>11) throw new DataError('DATA_BUDGET','The snapshot request budget is exhausted.');
       let response:Response | undefined;
-      try {response=await fetch(url,{headers:key?{'x-cg-pro-api-key':key,Accept:'application/json'}:{Accept:'application/json'},signal:AbortSignal.timeout(6500),redirect:'error'});} catch { /* Only transient connection failures retry. */ }
+      try {response=await fetch(url,{headers:key?{'x-cg-pro-api-key':key,Accept:'application/json'}:{Accept:'application/json'},signal:AbortSignal.timeout(6500),redirect:'manual'});} catch { /* Only transient connection failures retry. */ }
       if(response?.ok) {
         try { const data:unknown=await response.json(); endpoints.add(url.pathname.replace('/api/v3','')+url.search); return data; }
         catch {throw new DataError('DATA_SCHEMA','The provider returned invalid JSON.');}
@@ -89,12 +95,23 @@ function observationNote(a:Observation,key:string,value:string,note:string) {
   a.fields[key]=value;
   (a.fieldNotes??={})[key]=note;
 }
-async function fetchCatalog(category:CategoryId, key:string|undefined, now:number):Promise<Snapshot> {
+async function fetchCatalog(category:CategoryId, key:string|undefined, now:number,db?:DataEnvironment['DB']):Promise<Snapshot> {
   const endpoints=new Set<string>(), get=requester(key,endpoints), nft=category==='nfts';
   const filter=slugFilter[category] ? '&category='+slugFilter[category] : '';
-  const path=nft?'/nfts/markets?order=market_cap_usd_desc&per_page=64&page=1':'/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=80&page=1&sparkline=false&price_change_percentage=7d'+filter;
-  const assets=coinRows(await get(path),now,nft);
+  const path=category==='events'?'/coins/markets?vs_currency=usd&ids='+eventCoins.join(','):nft?'/nfts/markets?order=market_cap_usd_desc&per_page=64&page=1':'/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=80&page=1&sparkline=false&price_change_percentage=7d'+filter;
+  const recorded=coinRows(await get(path),now,nft);
+  const assets=category==='events'?eventAssets(recorded):recorded;
+  if(!nft&&category!=='events')for(const asset of assets)enrichProjectHistory(asset);
   if(assets.length<20) throw new DataError('DATA_QUALITY','Fewer than twenty recent, complete identities met the verification threshold.');
+  if(!nft&&db&&category!=='events'){
+    const saved=await db.prepare('SELECT profiles FROM data_identity_catalog WHERE category=?').bind(category).first<{profiles:string}>();
+    if(saved){const profiles:Record<string,IdentityProfile>=JSON.parse(saved.profiles);for(const a of assets)if(profiles[a.id])mergeProfile(a,profiles[a.id]);}
+  }
+  if(category==='events'&&db){
+    const row=await db.prepare("SELECT profiles FROM data_identity_catalog WHERE category='events'").bind().first<{profiles:string}>();
+    if(row){const archive:Record<string,{text:string;path:string;observedAt:string}>=JSON.parse(row.profiles);
+      for(const event of assets){const datum=archive[event.id];if(datum)event.fieldNotes={...event.fieldNotes,history:datum.text+' Retrieved '+datum.observedAt.slice(0,10)+' from '+datum.path};}}
+  }
   // Optional comparative context only on the Analyst tier. A provider outage must not mix
   // snapshots, attempt another plan, or interpret a missing response as a negative fact.
   const optional=async (path:string) => {try{return await get(path);}catch(e){if(e instanceof DataError && (e.code==='DATA_SCHEMA' || e.code==='DATA_OFFLINE'))return undefined;throw e;}};
@@ -149,7 +166,7 @@ async function fetchCatalog(category:CategoryId, key:string|undefined, now:numbe
 export async function cryptoSnapshot(category:CategoryId,env:DataEnvironment,now:number):Promise<Snapshot> {
   const key=env.COINGECKO_PRO_API_KEY,mode=key?'pro':'public';
   if(!key && (env.COINGECKO_MODE!=='public' || category==='nfts')) throw new DataError('DATA_ACCESS','The authorized data source is unavailable.');
-  const slot='v1/'+mode+'/'+category;
+  const slot='v4/'+mode+'/'+category;
   if(!memory.has(slot)) memory.set(slot,{refresh:0,retry:0,fails:0});
   const state=memory.get(slot)!;
   if(state.snap && state.refresh>now && state.snap.expiresAt>now)return state.snap;
@@ -173,7 +190,7 @@ export async function cryptoSnapshot(category:CategoryId,env:DataEnvironment,now
       if(!result.meta?.changes){const old=fallback();if(old)return old;throw new DataError('DATA_PAUSED','The catalog is being refreshed. Please try again shortly.');}
     }
     try {
-      const snap=await fetchCatalog(category,key,now);
+      const snap=await fetchCatalog(category,key,now,db);
       const refresh=Math.min(now+FRESH,snap.expiresAt);
       if(db) {
         await db.prepare('INSERT INTO data_catalog_cache(slot,snapshot,refresh_at,expires_at) SELECT ?,?,?,? WHERE EXISTS (SELECT 1 FROM data_catalog_gate WHERE slot=? AND owner=?) ON CONFLICT(slot) DO UPDATE SET snapshot=excluded.snapshot,refresh_at=excluded.refresh_at,expires_at=excluded.expires_at').bind(slot,JSON.stringify(snap),refresh,snap.expiresAt,slot,owner).run();

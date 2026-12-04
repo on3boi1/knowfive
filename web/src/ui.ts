@@ -1,5 +1,10 @@
 export const e=(value:unknown):string=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]!));
 const paths:Record<string,string>={
+  home:'<path d="m3 11 9-8 9 8v10h-6v-6H9v6H3z"/>',
+  arena:'<path d="m3 3 5 2 12 13-2 2L5 8zM21 3l-5 2-3 4m-3 4-6 7m10-2 5-5M4 13l5 5"/>',
+  drop:'<path d="m12 2 8 9c2 4 0 10-8 10S2 15 4 11z"/><path d="M9 15c0 2 2 3 4 3"/>',
+  rankings:'<path d="M3 20v-7h5v7m1 0V5h6v15m1 0v-9h5v9"/>',
+  menu:'<path d="M3 6h18M3 12h18M3 18h18"/>',
   eye:'<path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
   cards:'<rect x="7" y="5" width="12" height="16" rx="2"/><path d="m4 15-1-11 10-1M10 9h6m-6 3h4"/>',
   layers:'<path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5m-18 4 9 5 9-5"/>',
@@ -24,7 +29,7 @@ const paths:Record<string,string>={
   flag:'<path d="M5 21V3m0 2c5-5 9 5 15 0v10c-6 5-10-5-15 0"/>',volume:'<path d="m3 10 4 0 5-5v14l-5-5H3zm13-2a5 5 0 0 1 0 8"/>'
 };
 export const icon=(name:string)=>`<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name]??paths.diamond}</svg>`;
-export const logo=()=>`<span class="wordmark"><img src="/brand/mark.svg" width="32" height="32" alt=""><span>KNOW<span>FIVE</span></span></span>`;
+export const logo=()=>'<span class="brand-lockup" aria-label="KNOWFIVE"><i aria-hidden="true"></i><b aria-hidden="true"></b></span>';
 export const kb=(n:number|undefined)=>((n??0)/100).toLocaleString('en',{minimumFractionDigits:0,maximumFractionDigits:2});
 export const time=(value:string|number|undefined)=>value?new Date(value).toLocaleString(undefined,{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}):'—';
 export const titleCase=(value:string)=>value.replace(/[_-]/g,' ').toLowerCase().replace(/^\w/g,x=>x.toUpperCase());

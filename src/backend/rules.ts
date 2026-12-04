@@ -11,6 +11,9 @@ export const RULES = Object.freeze({
   pairLimit24h: 3, roomChatLimit: 80, messageLength: 220,
   guestSessionMs: 86400_000, registeredSessionMs: 3600_000,
 });
+export function durations(capacity:number) {
+  return capacity===3 ? {openingMs:60000,investigationMs:180000,predictionMs:60000} : RULES;
+}
 export type Capacity = 2 | 3;
 export type Mode = 'practice' | 'public' | 'private';
 export class GameError extends Error {

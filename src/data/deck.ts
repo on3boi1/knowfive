@@ -1,3 +1,4 @@
+import {predicates,type Predicate} from './predicates.ts';
 import { DataError } from './provider.ts';
 import type { Card, CategoryId, Clue, Deck, FieldValue, Observation, Snapshot } from './types.ts';
 
@@ -9,32 +10,15 @@ const numericNames:Record<string,string> = {
   holders:'number of distinct holder addresses',sales:'number of sales in the preceding day',
   area:'area in square kilometres',name_length:'number of letters in its English name',symbol_length:'number of characters in its symbol',
 };
-const membership:Record<string,(v:string)=>string> = {
-  country:v=>'Wikidata lists '+v+' as a country of citizenship.',
-  genre:v=>'A listed genre is '+v+'.',instrument:v=>'A listed instrument is '+v+'.',
-  birthplace:v=>'The recorded birthplace is '+v+'.',sport:v=>'A listed sport is '+v+'.',
-  position:v=>'A listed playing position is '+v+'.',director:v=>'A credited director is '+v+'.',
-  language:v=>'A listed original language is '+v+'.',continent:v=>'Wikidata places this country in '+v+'.',
-  capital:v=>'A listed capital is '+v+'.',currency:v=>'A listed currency is '+v+'.',
-  network:v=>'Its NFT contract is on '+v+'.',
-  trending:v=>v==='on'?'It appeared on the captured CoinGecko trending-coin list.':'It was outside the captured CoinGecko trending-coin list.',
-  sol_week:v=>'Its seven-day price change was '+v+' SOL’s sampled seven-day return.',
-  sol_pool:()=>'Its canonical token ID appeared in a captured top Solana pool.',
-  nft_week:v=>'Its floor price was '+v+' the reference collection’s seven-day median USD floor.',
-  name_first:v=>'Its English name begins with “'+v+'”.',name_last:v=>'Its English name ends with “'+v+'”.',
-  symbol_first:v=>'Its card symbol starts with “'+v+'”.',
-  prefix:v=>'The first two letters of its English name are “'+v+'”.',
-};
-const has=(xs:FieldValue|undefined, value:string)=>Array.isArray(xs)?xs.includes(value):xs===value;
 const count=(mask:number)=>{let n=0;while(mask){mask&=mask-1;n++;}return n;};
 function letters(text:string) { return [...text.normalize('NFKD').toUpperCase()].filter(c=>/\p{Letter}/u.test(c)); }
 function facts(row:Observation):Record<string,FieldValue> {
   const chars=letters(row.name);
-  return {...row.fields,name_length:chars.length,symbol_length:[...row.symbol].length,
+  return {...row.fields,word_count:row.name.trim().split(/\s+/).length,name_length:chars.length,symbol_length:[...row.symbol].length,
     name_first:chars[0]??'',name_last:chars.at(-1)??'',prefix:chars.slice(0,2).join(''),symbol_first:[...row.symbol][0]??''};
 }
 function keyMetric(category:CategoryId):string {
-  return category==='general'?'area':['sports','music','movies'].includes(category)?'year':category==='nfts'?'supply':'cap';
+  return category==='events'?'event_time':category==='general'?'area':['sports','music','movies'].includes(category)?'year':category==='nfts'?'supply':'cap';
 }
 function metricName(field:string,category:CategoryId):string {
   if(field==='year')return category==='movies'?'earliest listed release year':'birth year';
@@ -43,79 +27,11 @@ function metricName(field:string,category:CategoryId):string {
   if(category==='nfts' && field==='change')return '24-hour floor-price change in percent';
   return numericNames[field]??field;
 }
-function printed(value:number):string {
-  for(const [factor,unit] of [[1e12,' trillion'],[1e9,' billion'],[1e6,' million'],[1e3,' thousand']] as const) {
-    if(Math.abs(value)>=factor && Number.isInteger(value/(factor/100)))return String(Number((value/factor).toPrecision(5)))+unit;
-  }
-  return String(value);
-}
-interface Predicate {field:string;text:string;rule:string;mask:number;k:number;penalty:number;}
-function predicates(rows:Record<string,FieldValue>[],category:CategoryId) {
-  const bank:Predicate[]=[], distinct=new Set<string>(), n=rows.length;
-  const all=(1<<n)-1;
-  function add(field:string, rule:string,text:string,test:(v:FieldValue|undefined)=>boolean,penalty=0) {
-    let mask=0;for(let i=0;i<n;i++)if(test(rows[i][field]))mask|=1<<i;
-    const signature=field+':'+mask;
-    if(!mask||mask===all||distinct.has(signature))return;
-    distinct.add(signature);
-    bank.push({field,text,rule,mask,k:count(mask),penalty});
-  }
-  const fields=new Set(rows.flatMap(row=>Object.keys(row)));
-  for(const field of fields) {
-    const values=rows.map(r=>r[field]);
-    if(values.some(v=>typeof v==='number')) {
-      const nums=values.filter((v):v is number=>typeof v==='number'&&Number.isFinite(v)).sort((a,b)=>a-b);
-      const uniq=[...new Set(nums)], title=metricName(field,category);
-      const thresholds=new Set(nums.length>2 ? [nums[Math.floor(nums.length/4)],nums[Math.floor(nums.length/2)],nums[Math.floor(nums.length*3/4)]].map(v=>Number(v.toPrecision(2))):[]);
-      const lex=field==='name_length'||field==='symbol_length';
-      if(field==='year'||field==='ath_year') {
-        thresholds.clear();
-        for(const d of new Set(nums.map(n=>Math.floor(n/10)*10))) {
-          add(field,'floor(value / 10) * 10 = '+d,'The '+title+' falls in the '+d+'s.',v=>typeof v==='number'&&Math.floor(v/10)*10===d);
-          thresholds.add(d);
-        }
-      }
-      if(['change','week','ath_distance'].includes(field))thresholds.add(0);
-      if(field==='cap'){for(const x of [1e9,1e10,1e11])thresholds.add(x);}
-      for(const cut of thresholds) {
-        add(field,'value < '+cut,'Its '+title+' was below '+printed(cut)+'.',v=>typeof v==='number'&&v<cut,lex?4:1);
-        add(field,'value >= '+cut,'Its '+title+' was at least '+printed(cut)+'.',v=>typeof v==='number'&&v>=cut,lex?4:1);
-      }
-      if(lex || field==='year' || field==='ath_year'||field==='rank')for(const x of uniq) {
-        add(field,'value = '+x,'Its '+title+' was '+x+'.',v=>v===x,lex?4:1);
-      }
-      // Stable relative positions are true even for non-round upstream values. Tied
-      // values always receive the same competition rank. Missing data never matches.
-      if(field===keyMetric(category)) {
-        const rank=new Map(uniq.map(v=>[v,1+nums.indexOf(v)]));
-        for(const lo of new Set(rank.values())) {
-          add(field,'ascending competition rank = '+lo,'Exactly '+(lo-1)+' other '+(lo===2?'identity has':'identities have')+' a lower '+title+' in this pool.',
-            v=>typeof v==='number'&&rank.get(v)===lo,3);
-          for(const width of [3,4,Math.ceil(n/2)]) {
-            const hi=Math.min(lo+width-1,n);
-            if(hi-lo<2)continue;
-            add(field,'ascending competition rank in ['+lo+','+hi+']','By '+title+' it ranks '+lo+'–'+hi+' in this pool, lowest first.',
-              v=>typeof v==='number'&&rank.get(v)!>=lo&&rank.get(v)!<=hi,3);
-          }
-        }
-      }
-    } else {
-      const spell=membership[field];if(!spell)continue;
-      const terms=new Set(values.flatMap(v=>typeof v==='string'?[v]:Array.isArray(v)?v:[]));
-      for(const value of terms) {
-        const text=category==='movies' && field==='country'?'A listed country of origin is '+value+'.':
-          category==='general' && field==='language'?'A listed official language is '+value+'.':spell(value);
-        add(field,'includes '+JSON.stringify(value),text,v=>has(v,value),['name_first','name_last','prefix','symbol_first'].includes(field)?6:0);
-      }
-    }
-  }
-  return bank;
-}
 function weighted(p:Predicate,n:number):number {
   return 1+Math.round(4*Math.log2(n/p.k)/Math.log2(n));
 }
 function makeCard(index:number,bank:Predicate[],pool:Observation[],fields:Record<string,FieldValue>,category:CategoryId):{card:Card;eligible:boolean} {
-  const bit=1<<index,n=pool.length,options=bank.filter(p=>p.mask&bit), picks:Predicate[]=[];
+  const bit=1<<index,n=pool.length,options=bank.filter(p=>(p.mask&bit)&&!p.text.toLowerCase().includes(pool[index].name.toLowerCase())), picks:Predicate[]=[];
   // Prefer two distinct, independently meaningful facts that leave 2–3 actual decoys together.
   let best=Infinity;
   for(const a of options) {
@@ -124,7 +40,7 @@ function makeCard(index:number,bank:Predicate[],pool:Observation[],fields:Record
       if(b===a||a.field===b.field)continue;
       const remaining=count(a.mask&b.mask);
       if(remaining!==3 && remaining!==4)continue;
-      const cost=a.penalty+b.penalty+Math.abs(a.k-n*.72)/n+Math.abs(b.k-n*.42)/n;
+      const cost=4*(a.penalty+b.penalty)+Math.abs(a.k-n*.72)/n+Math.abs(b.k-n*.42)/n;
       if(cost<best){best=cost;picks[0]=a;picks[1]=b;}
     }
   }
@@ -134,10 +50,12 @@ function makeCard(index:number,bank:Predicate[],pool:Observation[],fields:Record
     let winner:Predicate|undefined,score=Infinity;
     const wanted=[.7,.5,.4,.25,.08][i]*n;
     for(const p of options) {
-      if(picks.includes(p) || picks.some(other=>other.text===p.text))continue;
+      if(picks.some(other=>other.mask===p.mask||other.text===p.text||other.field===p.field&&['rank','supply','event_year','genesis','symbol_length'].includes(p.field)))continue;
+      const lexical=(f:string)=>['name_first','name_last','symbol_first','word_count','symbol_length'].includes(f);
+      if(lexical(p.field)&&picks.filter(q=>lexical(q.field)).length>=2)continue;
       const overlap=count(mask&p.mask);
       const cost=(i===4 && overlap!==1?1000:0)+(i<4&&mask!==bit&&overlap===1?5:0)
-        +Math.abs(p.k-wanted)/n + p.penalty/15 + (picks.some(q=>q.field===p.field)?1.4:0)
+        +Math.abs(p.k-wanted)/n + p.penalty*.85 + (picks.some(q=>q.field===p.field)?1.4:0)
         +(picks.some(q=>q.mask===p.mask)?1.5:0);
       if(cost<score){score=cost;winner=p;}
     }
@@ -147,9 +65,10 @@ function makeCard(index:number,bank:Predicate[],pool:Observation[],fields:Record
   const a=pool[index];
   const clues:Clue[]=picks.map((p,j)=>({id:'c'+(j+1),text:p.text,field:p.field,rule:p.rule,weight:weighted(p,n),
     evidence:{value:fields[p.field],matched:p.k,candidates:n,bits:Math.log2(n/p.k),
-      matches:pool.filter((_,k)=>p.mask&(1<<k)).map(v=>v.id),sourceUrl:a.sourceUrl,observedAt:a.observedAt,
+      matches:pool.filter((_,k)=>p.mask&(1<<k)).map(v=>v.id),sourceUrl:p.field==='project_history'&&a.fieldNotes?.project_history?a.fieldNotes.project_history:a.sourceUrl,observedAt:a.observedAt,
       ...(a.fieldNotes?.[p.field]?{detail:a.fieldNotes[p.field]}:{})}}));
-  const valid=clues.length===5 && mask===bit && new Set(clues.map(c=>c.weight)).size>=2;
+  const meaningful=clues.filter(cl=>!['name_first','name_last','symbol_first','symbol_length','word_count'].includes(cl.field)).length;
+  const valid=meaningful>=3 && clues.length===5 && mask===bit && new Set(clues.map(c=>c.weight)).size>=2;
   return {card:{...a,category,clues},eligible:valid&&hasDecoys};
 }
 function randomStream() {
@@ -169,6 +88,7 @@ function shuffled<T>(values:T[],draw:(n:number)=>number):T[] {
 function distance(a:Observation,b:Observation):number {
   let delta=0,count=0;
   for(const [k,value] of Object.entries(a.fields)) {
+    if(['price','change','week','volume','trending','nft_week','sol_week','ath_distance','circulation'].includes(k))continue;
     const other=b.fields[k];
     if(typeof value==='number' && typeof other==='number') {
       const scale=k==='year'||k==='ath_year'?30:Math.max(1,Math.abs(value),Math.abs(other));
@@ -179,7 +99,7 @@ function distance(a:Observation,b:Observation):number {
   }
   return count?delta/count:1;
 }
-export function buildDeck(snapshot:Snapshot,capacity:2|3):Deck {
+function selectDeck(snapshot:Snapshot,capacity:2|3):Deck|null {
   const size=capacity===2?10:capacity===3?20:0;
   if(!size || snapshot.assets.length<size || new Set(snapshot.assets.map(a=>a.id)).size!==snapshot.assets.length)
     throw new DataError('DATA_QUALITY','This catalog cannot form a complete, unique answer pool.');
@@ -193,14 +113,19 @@ export function buildDeck(snapshot:Snapshot,capacity:2|3):Deck {
   const pool=shuffled([...group],draw), rows=pool.map(facts), bank=predicates(rows,snapshot.category);
   const results=pool.map((_,i)=>makeCard(i,bank,pool,rows[i],snapshot.category));
   const eligible=results.filter(r=>r.eligible);
-  if(eligible.length<capacity)throw new DataError('DATA_QUALITY','Too few identities have five distinguishing clues and two plausible alternatives.');
+  if(eligible.length<capacity)return null;
   const assigned=shuffled(eligible,draw).slice(0,capacity).map(r=>r.card.id);
   return {id:snapshot.id,category:snapshot.category,asOf:snapshot.asOf,source:snapshot.source,pool:results.map(r=>r.card),assigned};
+}
+export function buildDeck(snapshot:Snapshot,capacity:2|3):Deck {
+  for(let i=0;i<8;i++){const deck=selectDeck(snapshot,capacity);if(deck)return deck;}
+  throw new DataError('DATA_QUALITY','This category could not form a fair pack. Try a fresh deal.');
 }
 export function compareCards(own:Card,opponent:Card):string {
   if(own.category!==opponent.category||own.id===opponent.id)throw new DataError('DATA_COMPARISON','A comparison needs different identities in the same category.');
   const field=keyMetric(own.category), a=own.fields[field],b=opponent.fields[field];
   if(typeof a!=='number'||typeof b!=='number')throw new DataError('DATA_COMPARISON','The captured data does not support this comparison.');
+  if(field==='event_time')return 'Their event happened '+(b<a?'before yours.':b>a?'after yours.':'on the same UTC date as yours.');
   const target=metricName(field,own.category);
   if(field==='year')return 'Their '+target+' is '+(b<a?'earlier than yours.':b>a?'later than yours.':'the same as yours.');
   return 'Their '+target+' is '+(b<a?'lower than yours.':b>a?'higher than yours.':'the same as yours.');

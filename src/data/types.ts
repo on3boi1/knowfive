@@ -5,6 +5,7 @@ export interface Observation {
   name: string;
   symbol: string;
   fields: Record<string, FieldValue>;
+  image?: string;
   sourceUrl: string;
   observedAt: string;
   revision?: number;

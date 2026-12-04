@@ -8,7 +8,7 @@ export type {CategoryId,Card,Clue,Deck,Snapshot,Observation,DataEnvironment} fro
 const cultureCache=new Map<string,Promise<Snapshot>>();
 export async function loadSnapshot(category:string,env:DataEnvironment={},now=Date.now()):Promise<Snapshot>{
   const entry=categoryAvailability(env).find(c=>c.id===category);
-  if(!entry?.supported)throw new DataError('DATA_UNAVAILABLE',entry?.reason??'Unknown category.');
+  if(!entry || (entry.division==='Crypto'&&!entry.supported))throw new DataError('DATA_UNAVAILABLE',entry?.reason??'Unknown category.');
   if(entry.division==='Crypto')return cryptoSnapshot(entry.id,env,now);
   let frozen=cultureCache.get(category);
   if(!frozen){

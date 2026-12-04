@@ -7,7 +7,7 @@
   "compatibility_flags": ["nodejs_compat"],
   "workers_dev": false,
   "preview_urls": false,
-  "vars": { "PUBLIC_ORIGIN": "https://knowfive.pages.dev", "COINGECKO_MODE": "pro", "SOLANA_NETWORK": "devnet" },
+  "vars": { "PUBLIC_ORIGIN": "https://knowfive.pages.dev", "COINGECKO_MODE": "pro", "SOLANA_NETWORK": "devnet", "JUDGE_DEMO_ENABLED": "true" },
   "durable_objects": { "bindings": [{ "name": "ARENA", "class_name": "Arena" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Arena"] }],
   "d1_databases": [{ "binding": "DB", "database_name": "knowfive-data", "database_id": "694123d9-c009-41bf-9a97-397948a1f7f6", "migrations_dir": "migrations" }],

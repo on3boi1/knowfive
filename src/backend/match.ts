@@ -1,7 +1,7 @@
 import { randomInt, randomUUID } from 'node:crypto';
 import { compareCards, type Deck } from '../data/index.ts';
 import { makeCommitment } from '../identity/commitment.ts';
-import { RULES, integer, platformFee, requireGame, score2, shortText, type Capacity, type Mode } from './rules.ts';
+import { RULES, durations, integer, platformFee, requireGame, score2, shortText, type Capacity, type Mode } from './rules.ts';
 
 export type Seat = { id:string; name:string; wallet:string; guest:boolean; bot:boolean; ready:boolean; opened:boolean; forfeited:boolean };
 type Guess = {target:string; candidate:string; confidence:number};
@@ -9,7 +9,7 @@ type Offer = {id:string; from:string; to:string; index:number; counter?:number; 
 type Listing = {id:string;seller:string;subject:string;index:number;price:number;buyers:string[];active:boolean};
 type GuessSet = {at:number;seq:number;guesses:Guess[]};
 type Phase = 'WAITING'|'READY'|'CARD_REVEAL'|'OPENING'|'INVESTIGATION'|'PREDICTION'|'SETTLEMENT'|'COMPLETE'|'CANCELLED';
-type Ranking = {id:string;rank:number;score:number;score2:number;complete:boolean;correct:number;incorrect:number;gross:number;net:number};
+type Ranking = {id:string;rank:number;score:number;score2:number;complete:boolean;correct:number;incorrect:number;gross:number;net:number;marketEarned?:number;marketSpent?:number};
 export interface Match {
   code:string;mode:Mode;category:string;capacity:Capacity;version:string;realm:string;created:number;phase:Phase;deadline:number;seats:Seat[];
   deck:Deck|null; cards:Record<string,string>; choices:Record<string,number>; revealed:boolean;
@@ -43,25 +43,25 @@ function pick<T>(a:T[]):T {requireGame(a.length,'No eligible information remains
 function remain(m:Match,who:string,subject:string) {return [0,1,2,3,4].filter(n=>!knows(m,who,subject,n));}
 function all(m:Match,fn:(s:Seat)=>boolean){return m.seats.every(p=>p.forfeited||fn(p));}
 function opening(m:Match,at:number) {
-  m.phase='OPENING'; m.deadline=at+RULES.openingMs;
+  m.phase='OPENING'; m.deadline=at+durations(m.capacity).openingMs;
   for(const p of m.seats) {p.opened=true;if(p.bot)m.choices[p.id]=randomInt(5);}
 }
 function investigation(m:Match,at:number) {
   for(const p of m.seats) m.choices[p.id]??=randomInt(5);
-  m.revealed=true; m.phase='INVESTIGATION'; m.deadline=at+RULES.investigationMs;
+  m.revealed=true; m.phase='INVESTIGATION'; m.deadline=at+durations(m.capacity).investigationMs;
   for(const p of m.seats.filter(p=>p.bot)){
     const n=pick([0,1,2,3,4].filter(n=>n!==m.choices[p.id]));
     m.listings.push({id:randomUUID(),seller:p.id,subject:p.id,index:n,price:RULES.saleMin,buyers:[],active:true});
   }
 }
 function prediction(m:Match,at:number) {
-  m.phase='PREDICTION';m.deadline=at+RULES.predictionMs;
+  m.phase='PREDICTION';m.deadline=at+durations(m.capacity).predictionMs;
   for(const l of m.listings)l.active=false;
   for(const o of m.offers)if(o.status==='open'||o.status==='countered')o.status='expired';
   for(const p of m.seats.filter(p=>p.bot&&!p.forfeited)){
     const guesses=m.seats.filter(s=>s.id!==p.id).map(s=>{
       const seen=[m.choices[s.id],...(m.known[p.id][s.id]||[])].map(n=>card(m,s.id).clues[n]);
-      const candidates=m.deck!.pool.filter(c=>c.id!==m.cards[p.id]&&seen.every(cl=>c.clues.some(other=>other.text===cl.text))).map(c=>c.id);
+      const candidates=m.deck!.pool.filter(c=>c.id!==m.cards[p.id]&&seen.every(cl=>cl.evidence.matches.includes(c.id))).map(c=>c.id);
       // Practice uses visible clue text and shared candidates only. It can be wrong.
       return {target:s.id,candidate:pick(candidates.length?candidates:m.deck!.pool.filter(c=>c.id!==m.cards[p.id]).map(c=>c.id)),confidence:50};
     });m.guesses[p.id]={at,seq:++m.seq,guesses};
@@ -75,7 +75,9 @@ function settle(m:Match,at:number,io:MatchIO) {
     const guesses=complete?entry.guesses:[];
     const twice=guesses.reduce((acc,g)=>acc+score2(g.confidence,m.cards[g.target]===g.candidate),0);
     const correct=guesses.filter(g=>m.cards[g.target]===g.candidate).length;
-    return {id:p.id,rank:0,score:twice/2,score2:twice,complete,correct,incorrect:guesses.length-correct,gross:0,net:-RULES.entry};
+    const marketEarned=m.listings.filter(l=>l.seller===p.id).reduce((sum,l)=>sum+l.price*l.buyers.length,0);
+    const marketSpent=m.listings.filter(l=>l.buyers.includes(p.id)).reduce((sum,l)=>sum+l.price,0);
+    return {id:p.id,marketEarned,marketSpent,rank:0,score:twice/2,score2:twice,complete,correct,incorrect:guesses.length-correct,gross:0,net:marketEarned-marketSpent-RULES.entry};
   }).sort((a,b)=>Number(b.complete)-Number(a.complete)||b.score2-a.score2||(m.guesses[a.id]?.at??Infinity)-(m.guesses[b.id]?.at??Infinity)||(m.guesses[a.id]?.seq??0)-(m.guesses[b.id]?.seq??0)||a.id.localeCompare(b.id));
   const voided=!ranks[0].complete, total=m.seats.length*RULES.entry, fee=voided?0:platformFee(total), escrow='match:'+m.code;
   for(const [i,r] of ranks.entries()){
@@ -194,11 +196,11 @@ export function view(m:Match,me:string,at:number,balance:number) {
   const intel=Object.fromEntries(m.seats.filter(p=>p.id!==me).map(p=>[p.id,m.deck?[0,1,2,3,4].filter(n=>knows(m,me,p.id,n)).map(n=>safeClue(p.id,n)):[]]));
   return {code:m.code,mode:m.mode,category:m.category,capacity:m.capacity,phase:m.phase,version:m.version,deadline:m.deadline,now:at,me,balance,commitment:m.commit?.digest,
     players:m.seats.map(({id,name,ready,bot,opened,forfeited})=>({id,name,ready,bot,opened,forfeited,submitted:!!m.guesses[id]})),
-    own:identity?{id:identity.id,name:identity.name,symbol:identity.symbol,clues:identity.clues.map((_,n)=>safeClue(me,n))}:null,
-    openingChoice:m.choices[me]??null,intel,pool:m.deck?.pool.map(({id,name,symbol})=>({id,name,symbol}))??[],boards:m.boards[me],comparisons:m.comparisons[me],
+    own:identity?{id:identity.id,name:identity.name,symbol:identity.symbol,image:identity.image,clues:identity.clues.map((_,n)=>safeClue(me,n))}:null,
+    openingChoice:m.choices[me]??null,intel,pool:m.deck?.pool.map(({id,name,symbol,image})=>({id,name,symbol,image}))??[],boards:m.boards[me],comparisons:m.comparisons[me],
     offers:m.offers.filter(o=>o.from===me||o.to===me).map(o=>({id:o.id,from:o.from,to:o.to,status:o.status,weight:clue(m,o.from,o.index).weight,counterWeight:o.counter===undefined?null:clue(m,o.to,o.counter).weight,...(o.from===me?{index:o.index}:{})})),
     listings:m.listings.filter(l=>l.seller===me||l.buyers.includes(me)||(l.active&&!knows(m,me,l.subject,l.index))).map(l=>({id:l.id,seller:l.seller,subject:l.subject,weight:clue(m,l.subject,l.index).weight,price:l.price,bought:l.buyers.includes(me),active:l.active,...(l.seller===me?{index:l.index}:{})})),
     used:{investigation:m.investigated.includes(me),comparisons:Object.keys(m.comparisons[me]),exchanges:m.trades[me]},muted:m.muted[me],
-    chat:m.chat.filter(c=>!m.muted[me].includes(c.from)),result:m.result?{...m.result,dealProof:{...m.commit,payload:dealPayload(m)}, evidence:m.deck!.pool.filter(c=>Object.values(m.cards).includes(c.id)).map(c=>({id:c.id,name:c.name,clues:c.clues})),predictions:m.guesses}:null,
+    chat:m.chat.filter(c=>!m.muted[me].includes(c.from)),result:m.result?{...m.result,dealProof:{...m.commit,payload:dealPayload(m)}, evidence:m.deck!.pool.filter(c=>Object.values(m.cards).includes(c.id)).map(c=>({id:c.id,name:c.name,sourceUrl:c.sourceUrl,observedAt:c.observedAt,history:c.fieldNotes?.history,clues:c.clues})),predictions:m.guesses}:null,
     source:m.deck?.source??'',asOf:m.deck?.asOf??''};
 }

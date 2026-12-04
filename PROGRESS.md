@@ -1,7 +1,7 @@
 # KNOWFIVE implementation record
 ## Resume checkpoint
 The workspace contains the data adapters, revision-pinned Culture source, identity modules, artwork, match rules, SQLite credit ledger, guest sessions and room transport. Root Wrangler configuration and the Git-ignored private configuration are adjacent. The previous CoinGecko connectivity check succeeded. 
-## Verification queue
+## Initial verification queue (superseded by the milestones below)
 Exercise full guest matches and ledger settlement. Finish the browser controller, optional Privy login, weekly competition, profile and achievements. Run focused tests, production build, browser checks, security and deployment verification. Production publication is pending.
 
 ## Guest engine milestone
@@ -9,3 +9,25 @@ Both focused Duel and Trio tests pass using distinct guest accounts and real Cul
 
 ## Browser client and transport milestone
 The Pages client builds, TypeScript passes, and a Playwright API test completed a real, timed, two-person guest match against Wrangler. It verified private rooms, paid clue delivery, both-sided exchange, predictions, settlement, profile balance and feedback. Privy loads on explicit sign-in. Five Drop and badge routes are connected. Production account, deployment and browser interaction are being verified.
+
+## Production baseline and redesign
+The permanent Pages hostname and private Worker are live. Chrome verified a CoinGecko Pro deal, live WebSocket updates and private investigation. The first source release is on GitHub. The redesign changes Trio pacing to 60/180/60 seconds and retains Duel 30/120/30. Current work covers attributable identity art, clue quality, the five-card gallery and responsive table controls.
+
+## Crypto-first milestone
+All five Crypto divisions have sourced rosters. Culture has been removed from new room, entry and competition paths while its existing implementation remains. The identity catalogue covers 64 rows per market category, and Crypto Events has 25 documented milestones, with historical prices available for 16. The clue checks passed all 40,000 tested subsets across 500 freshly generated packs. The five-card front/back gallery, mobile menu, private dossier, table clock and result reveal have replaced the earlier UI. Live release verification follows.
+
+## Collectible and table redesign
+The five showroom identities are Bitcoin, CryptoPunks, The Merge, Dogecoin and Solana. The original aperture and outlined wordmark have SVG, PNG and social exports. Manrope and Instrument Serif are served locally. Every card has an identity face and a dossier with a text fallback. The gallery supports touch, keyboard, pause and a larger inspection view. The game uses the same card construction and displays a server-deadline clock. Results include clue sources, credit movements and local SHA-256 verification against the opening commitment.
+
+The focused pack audit generated 500 Crypto packs and checked 40,000 clue subsets. All assigned five-clue hands resolved to one answer and the first two clues left two or three decoys. Four focused tests passed for two- and three-seat settlement, Privy token verification and signed Devnet transaction construction. The latter is an offline wire-format test.
+
+The existing Devnet sponsor is GwkVvJtBLDrFj8DaB2ZpMkLSoP5Dw1sTzKQ1HyHdzTcX. The verified balance was zero. The public RPC returned HTTP 410. No second signer was created. Public-address-only funding and production checks continue.
+
+## Production verification · 4 December 2026
+The previous Pages homepage served a different logo, entry bundle and stylesheet and returned HTML for the Bitcoin artwork. Production deployment b64f9cb6-7ebe-4e3e-ba84-5c198d43bb49 published the saved redesign to https://knowfive.pages.dev at 03:55:04 UTC. The home document, entry assets, both display fonts, brand files and all five hero images matched local build bytes in 15 separate reads. The private Worker version is 029d7b45-5bd5-40e4-86bc-a74ba317ef56.
+
+Chrome rendered five loaded artworks, three identity faces and two dossier backs. The featured card flipped into a readable five-clue file. The homepage fit 360, 390, 768, 1024, 1366, 1440 and 1920 px viewport settings in both themes. The mobile menu opened and reached Arena. A guest NFT Trio used a live WebSocket, displayed 20 candidates, started investigation at 3:00 and delivered an acquired private clue. Screenshots in docs/evidence were captured from the permanent Pages origin.
+
+A Playwright transport test completed a private production Crypto Events Duel with two independent guest sessions, bilateral exchange, a 0.30 KNOW clue sale, predictions and settlement. The pre-match commitment and final result both verified. The resulting SHA-256 digest was 5709cb24eb6f0a458e8312624b2ae75a0118986a3326ddf4a99cae9ba8e97017. Five HTTP samples gave median times of 206 ms for the homepage and 216 ms for the session endpoint. The entry bundle measured 21,846 gzip bytes and CSS 13,911 gzip bytes. The Git exclusion and tracked-source plus build exact-value scan passed.
+
+The funded Devnet mint, public Devnet receipt and an end-user Privy sign-in still require independent evidence. Account funding is restricted to a public-address-only faucet. Real funds remain disabled.
