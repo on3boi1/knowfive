@@ -10,7 +10,7 @@ type Entry={uid:string;candidate:string;bonus:string;at:number};
 const DAY=86400000;
 export function initWeekly(s:Store){s.sql.exec(`CREATE TABLE IF NOT EXISTS weeks(id TEXT PRIMARY KEY,category TEXT,start INTEGER,step INTEGER,demo INTEGER,deck TEXT,result TEXT);
  CREATE TABLE IF NOT EXISTS entries(cycle TEXT,uid TEXT,candidate TEXT,bonus TEXT,at INTEGER,payout INTEGER DEFAULT 0,PRIMARY KEY(cycle,uid));`)}
-function startOfWeek(now:number){const d=new Date(now);d.setUTCHours(RULES.weeklyReleaseHourUTC,0,0,0);d.setUTCDate(d.getUTCDate()-(d.getUTCDay()+6)%7);return +d>now?+d-7*DAY:+d}
+export function startOfWeek(now:number){const d=new Date(now);d.setUTCHours(RULES.weeklyReleaseHourUTC,0,0,0);d.setUTCDate(d.getUTCDate()-(d.getUTCDay()+6)%7);return +d>now?+d-7*DAY:+d}
 async function create(s:Store,env:WeeklyEnv,category:string,start:number,demo=false,owner?:string){
  const id=(owner?'session-'+owner+'-':demo?'judge-':'week-')+start+'-'+category;
  if(!s.one('SELECT id FROM weeks WHERE id=?',id)){const deck:WeeklyDeck=buildDeck(await loadSnapshot(category,env),3);deck.question=questionFor(deck);s.sql.exec('INSERT OR IGNORE INTO weeks VALUES(?,?,?,?,?,?,NULL)',id,category,start,owner?15000:demo?60000:DAY,Number(demo),JSON.stringify(deck))}

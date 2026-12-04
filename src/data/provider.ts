@@ -58,7 +58,11 @@ export function coinRows(body:unknown, now:number, nft=false):Observation[] {
       observedAt:new Date(time).toISOString(),sourceUrl:'https://www.coingecko.com/en/'+(nft?'nft/':'coins/')+encodeURIComponent(id)};
     const image=providerImage(typeof row.image==='string'?row.image:object(row.image).small_2x??object(row.image).small);
     if(image)asset.image=image;
-    if(nft)mergeProfile(asset,identityProfile(row,true,new Date(now).toISOString()));
+    if(nft){
+      mergeProfile(asset,identityProfile(row,true,new Date(now).toISOString()));
+      const held=fields.holders, minted=fields.supply;
+      if(typeof held==='number'&&typeof minted==='number'&&held>0&&minted>=held)fields.ownership_ratio=held/minted;
+    }
     const contract=label(row.contract_address,132);
     if(nft && contract) asset.contract=contract;
     seen.add(id);assets.push(asset);
@@ -166,7 +170,7 @@ async function fetchCatalog(category:CategoryId, key:string|undefined, now:numbe
 export async function cryptoSnapshot(category:CategoryId,env:DataEnvironment,now:number):Promise<Snapshot> {
   const key=env.COINGECKO_PRO_API_KEY,mode=key?'pro':'public';
   if(!key && (env.COINGECKO_MODE!=='public' || category==='nfts')) throw new DataError('DATA_ACCESS','The authorized data source is unavailable.');
-  const slot='v4/'+mode+'/'+category;
+  const slot='v5/'+mode+'/'+category;
   if(!memory.has(slot)) memory.set(slot,{refresh:0,retry:0,fails:0});
   const state=memory.get(slot)!;
   if(state.snap && state.refresh>now && state.snap.expiresAt>now)return state.snap;

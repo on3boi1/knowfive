@@ -22,7 +22,14 @@ for(const capacity of [2,3] as const)test('independent guests complete '+capacit
  cmd(a,'offer',{target:b,index:1});cmd(b,'accept',{offer:m.offers[0].id,index:1});cmd(a,'confirm',{offer:m.offers[0].id});
  cmd(b,'list',{subject:b,index:2,price:30});cmd(a,'buy',{listing:m.listings[0].id});
  assert.equal(s.balance(a),9870);assert.equal(s.balance(b),9930);assert.throws(()=>cmd(a,'buy',{listing:m.listings[0].id}));
- cmd(a,'investigate',{target:b});assert.throws(()=>cmd(a,'investigate',{target:b}));cmd(a,'compare',{target:b});
+ const leads=()=>view(m,a,2000,0).leads![b];
+ if(leads().investigate){cmd(a,'investigate',{target:b});assert.throws(()=>cmd(a,'investigate',{target:b}));}
+ else{assert.throws(()=>cmd(a,'investigate',{target:b}));assert.ok(!m.investigated.includes(a))}
+ if(leads().compare){cmd(a,'compare',{target:b});assert.throws(()=>cmd(a,'compare',{target:b}));}
+ else{assert.throws(()=>cmd(a,'compare',{target:b}));assert.equal(m.comparisons[a][b],undefined)}
+ assert.throws(()=>view(m,'spectator',2000,0));
+ assert.throws(()=>cmd(a,'predict',{guesses:[]}));
+
  cmd(a,'chat',{text:'Which clue matters most?'});cmd(b,'mute',{target:a});assert.equal(view(m,b,2000,0).chat.length,0);
  advance(m,m.deadline,s);assert.equal(m.phase,'PREDICTION');
  for(const id of ids)cmd(id,'predict',{guesses:ids.filter(x=>x!==id).map(target=>({target,candidate:m.cards[target],confidence:id===a?100:50}))});

@@ -14,9 +14,24 @@ const projects:Record<string,readonly [string,string]>={
  bonk:['The Solana community received half of its original supply in an airdrop.','https://bonk.fun/']
 };
 export function enrichProjectHistory(row:Observation){
+ const profiles:Record<string,string>={
+   popcat:'Its meme switches between two pictures of a cat opening and closing its mouth.',
+   notcoin:'A tap-to-earn game introduced people to the token.',
+   constitutiondao:'Its community tried to buy an original printing of the US Constitution at auction.',
+   'moo-deng':'A baby pygmy hippo at a Thai zoo inspired the coin.',
+   'book-of-meme':'The artist behind it wanted to build a digital archive of memes.'
+ };
  const entry=projects[row.id];
- if(!entry)return;
- row.fields.project_history=entry[0];
- row.fieldNotes={...row.fieldNotes,project_history:entry[1]};
+ const put=(field:string,text:string,url:string)=>{
+   row.fields[field]=text;(row.fieldNotes??={})[field]=url;
+ };
+ if(profiles[row.id])put('origin_story',profiles[row.id],row.sourceUrl);
+ if(entry)put('project_history',...entry);
+ if(row.id==='bitcoin'){
+   put('issuance_story','The block reward halves on a schedule, and supply stops at 21 million coins.','https://bitcoin.org/en/faq');
+   put('origin_story','The inventor published under a name whose real identity remains unknown.','https://bitcoin.org/en/faq');
+ }
+ if(row.id==='dogecoin')put('issuance_story','Miners can keep earning new coins even after the original supply has been issued.','https://dogecoin.com/dogepedia/faq/');
+ if(row.id==='ethereum')put('utility_story','Users price gas in gwei when paying to run smart contracts.','https://ethereum.org/gas/');
+ if(row.id==='solana')put('utility_story','Each transaction signature carries a base fee measured in lamports.','https://solana.com/docs/core/fees');
 }
-

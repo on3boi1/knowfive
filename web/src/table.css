@@ -1,0 +1,21 @@
+.table{--inset:clamp(13px,1.35vw,22px);--gutter:clamp(12px,1.5vw,24px)}
+.table .table-grid,.table .intel-layout,.table .result-layout{gap:var(--gutter)}
+.table .sheet{padding:var(--inset)}.table .intel-sheet{padding-top:0}
+.table .rival-head{min-height:88px;margin:0 calc(-1 * var(--inset));padding:12px var(--inset)}
+.table .board-nav{margin:0 0 12px;border-top:0}.table .board-nav button{min-height:42px}
+.lead-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:14px}
+.lead-tool{display:flex;align-items:center;gap:8px;text-align:left;padding:9px;min-height:48px;color:var(--ink);border:1px solid var(--line);background:var(--surface);border-radius:3px}
+.lead-tool:not(:disabled):hover,.lead-tool:focus-visible{border-color:var(--world);background:var(--raised)}.lead-tool:disabled{opacity:.62}.lead-tool .icon{width:17px;flex:none}
+.lead-tool b,.lead-tool small{display:block}.lead-tool b{font:750 .85rem var(--display)}.lead-tool small{font:550 .68rem/1.3 var(--display);color:var(--muted);margin-top:2px}
+.table .found-clues{gap:8px}.table .found-clues>div{padding:11px 13px}.table .found-clues p,.table .comparison p{font-size:.94rem;line-height:1.48;max-width:56ch}
+.table .comparison{border-block:1px solid var(--line);padding:10px 0;margin-top:12px}.table .pool-sheet .subtle{font-size:.8rem;margin:8px 0 12px}
+.table .candidates{gap:5px}.table .candidates button{min-height:44px}.table .chat:not(:has(.chat-body)){padding-block:0}.table .chat-head{min-height:46px}
+.market-orders>div{padding-block:12px;border-bottom:1px solid var(--line)}.market-orders .ask-price{display:block;margin-top:6px;font:750 .85rem var(--mono)}
+.table .prediction-sheet fieldset{padding:8px 0 12px;border:0;border-bottom:1px solid var(--line)}
+.confidence-pick>span{display:block;font-weight:700;margin-bottom:5px}.confidence-pick>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+.confidence-pick label{position:relative;cursor:pointer}.confidence-pick input{position:absolute;width:1px;height:1px;opacity:0}
+.confidence-pick label>span{display:grid;place-items:center;min-height:44px;border:1px solid var(--line);font:750 .8rem var(--display)}
+.confidence-pick input:checked+span{background:var(--solid);color:var(--solid-ink)}.confidence-pick input:focus-visible+span{outline:2px solid var(--world)}
+.table .result-ledger div{padding:10px 12px}.table .rank-list li{padding-block:11px}
+@media(min-width:1060px){.table .table-grid{grid-template-columns:clamp(205px,19vw,295px) minmax(0,1fr)}.table .intel-layout{grid-template-columns:minmax(0,1.16fr) minmax(0,1fr)}}
+@media(max-width:610px){.table .rival-head{min-height:73px}.table .prediction-sheet .form-split{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}}

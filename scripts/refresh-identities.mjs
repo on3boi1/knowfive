@@ -18,6 +18,7 @@ const quote=s=>"'"+s.replaceAll("'","''")+"'";
 const sql=[],hero={};
 for(const [category,pool] of Object.entries({cryptocurrencies:'',memecoins:'meme-token',protocols:'layer-1',nfts:''})){
  const nft=category==='nfts';const rows=await get(nft?'/nfts/markets?order=market_cap_usd_desc&per_page=64&page=1':'/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=80&page=1&sparkline=false&price_change_percentage=7d'+(pool?'&category='+pool:''));
+ if(nft)await writeFile(root+'/nft-descriptions.json',JSON.stringify(rows));
  const assets=coinRows(rows,Date.now(),nft);const profiles={};
  for(let i=0;i<assets.length;i+=3){
  await Promise.all(assets.slice(i,i+3).map(async a=>{

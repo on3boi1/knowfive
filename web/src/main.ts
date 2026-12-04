@@ -1,8 +1,10 @@
+import {dismissExpiredAction} from './phase-dialog';
 import './style.css';
 import './exhibit.css';
 import './collection.css';
 import './worlds.css';
 import './refinement.css';
+import './table.css';
 import {api,type Meta,type Session,type Room,type Cycle,type Leader,type Profile} from './api';
 import {inspection,updateGallery,examples} from './cards';
 import {showMatchProof,showChainStatus,type Envelope} from './proof';
@@ -75,8 +77,7 @@ function scheduleRotation(){
  clearTimeout(rotationTimer);
  if(galleryPaused||hoverStage||inspected!==null||document.hidden||!['home','main'].includes(page()))return;
  rotationTimer=window.setTimeout(()=>{
-  if(!document.querySelector('dialog[open],.vault :focus-visible'))focusWorld((gallery+1)%examples.length);
-  scheduleRotation();
+  if(document.querySelector('dialog[open],.vault :focus-visible'))scheduleRotation();else focusWorld((gallery+1)%examples.length);
  },7000);
 }
 function inspectCard(index:number,mode:'hover'|'pinned'){
@@ -91,7 +92,11 @@ function focusWorld(index:number){
  inspected=null;inspectionMode=null;gallery=index;category=examples[index].category;updateGallery(index);scheduleRotation();
 }
 motionPreference.addEventListener('change',event=>{galleryPaused=event.matches;updateMotionControl();scheduleRotation()});
-document.addEventListener('visibilitychange',scheduleRotation);
+function resetPointer(){hoverStage=false;clearTimeout(hoverTimer);gesture=null;if(inspectionMode==='hover')releaseCard();else scheduleRotation()}
+fine.addEventListener('change',resetPointer);
+window.addEventListener('blur',resetPointer);
+window.addEventListener('pageshow',resetPointer);
+document.addEventListener('visibilitychange',()=>{resetPointer();if(!document.hidden&&page()==='room'&&room){tick();void sync(room.code).catch(()=>{});connect(room.code)}});
 document.addEventListener('pointerover',ev=>{
  const origin=ev.target instanceof Element?ev.target:null;
  if(!fine.matches||ev.pointerType==='touch'||!origin?.closest('.display-case'))return;
@@ -118,7 +123,9 @@ function tick(){const node=document.querySelector('[data-countdown]');if(node&&r
 function receive(r:Room){
  if(r.commitment&&!r.result&&!sessionStorage.getItem('deal:'+r.code))sessionStorage.setItem('deal:'+r.code,r.commitment);
  if(room?.code===r.code&&r.now<room.now)return;
- if(r.code!==room?.code)ui=freshTable();if(room?.phase!==r.phase){if(r.phase==='OPENING'){ui.cardBack=true;ui.collapsed=false;ui.pane='hand'}if(r.phase==='INVESTIGATION'){ui.collapsed=false;ui.pane='intel'}if(r.phase==='PREDICTION'){ui.pane='prediction'}}room=r;offset=r.now-Date.now();session.activeRoom=['CANCELLED','COMPLETE'].includes(r.phase)?null:r.code;render()}
+ if(r.code!==room?.code)ui=freshTable();if(room?.phase!==r.phase){
+ dismissExpiredAction(room?.phase,r.phase,document.querySelector<HTMLDialogElement>('#dialog'));
+ if(r.phase==='OPENING'){ui.cardBack=true;ui.collapsed=false;ui.pane='hand'}if(r.phase==='INVESTIGATION'){ui.collapsed=false;ui.pane='intel'}if(r.phase==='PREDICTION'){ui.pane='prediction'}}room=r;offset=r.now-Date.now();session.activeRoom=['CANCELLED','COMPLETE'].includes(r.phase)?null:r.code;render()}
 async function sync(code:string){const r=await api<Room>('/rooms/'+code);if(page()==='room'&&path()[1]===code&&(!room||r.code!==room.code||r.now>=room.now))receive(r)}
 function connect(code:string){
  if(socket||page()!=='room')return;const ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/api/rooms/'+code+'/socket');socket=ws;
@@ -156,7 +163,7 @@ async function click(a:string,id:string,target:string,value:string){
    card.querySelector('.reader-front')?.setAttribute('aria-hidden',String(back));card.querySelector('.reader-back')?.setAttribute('aria-hidden',String(!back));
    const ctrl=document.querySelector<HTMLElement>('[data-act="reader-flip"]');if(ctrl)ctrl.setAttribute('aria-label',back?'Show card front':'Show card back')}
   return}
- case 'select-art':if(inspectionMode==='pinned')releaseCard();else inspectCard(Number(id),'pinned');return;
+ case 'select-art':if(inspectionMode==='pinned'&&inspected===Number(id))releaseCard();else inspectCard(Number(id),'pinned');return;
  case 'prev-art':case 'next-art':focusWorld((gallery+(a==='next-art'?1:examples.length-1))%examples.length);return;
  case 'pause-art':galleryPaused=!galleryPaused;updateMotionControl();scheduleRotation();return;
  case 'menu':dialog('Menu',mobileLinks(page()));return;

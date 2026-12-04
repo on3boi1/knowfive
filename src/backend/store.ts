@@ -24,6 +24,7 @@ export class Store implements MatchIO {
       CREATE TABLE IF NOT EXISTS results(code TEXT,uid TEXT,category TEXT,mode TEXT,ranked INTEGER,rank INTEGER,score2 INTEGER,correct INTEGER,incorrect INTEGER,gross INTEGER,net INTEGER,at INTEGER,PRIMARY KEY(code,uid));
       CREATE INDEX IF NOT EXISTS performance ON results(uid,at);
       CREATE TABLE IF NOT EXISTS feedback(id TEXT PRIMARY KEY,uid TEXT,kind TEXT,body TEXT,at INTEGER);
+      CREATE TABLE IF NOT EXISTS comparison_history(uid TEXT,category TEXT,families TEXT NOT NULL,PRIMARY KEY(uid,category));
       CREATE TABLE IF NOT EXISTS rates(key TEXT PRIMARY KEY,window INTEGER,n INTEGER);
     `);
   }
@@ -53,6 +54,14 @@ export class Store implements MatchIO {
     this.sql.exec('INSERT INTO rooms VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(code) DO UPDATE SET phase=excluded.phase,deadline=excluded.deadline,body=excluded.body',m.code,m.phase,m.mode,m.category,m.capacity,m.realm,m.deadline,JSON.stringify(m));
     for(const p of m.seats)this.sql.exec('INSERT INTO members VALUES(?,?,?) ON CONFLICT(code,uid) DO UPDATE SET active=excluded.active',m.code,p.id,Number(!p.forfeited&&!['CANCELLED','COMPLETE'].includes(m.phase)));
   }
+  recentComparisons=(id:string,category:string):string[]=>{
+    const r=this.one<{families:string}>('SELECT families FROM comparison_history WHERE uid=? AND category=?',id,category);
+    return r?JSON.parse(r.families):[];
+  };
+  rememberComparison=(id:string,category:string,family:string)=>{
+    const history=[family,...this.recentComparisons(id,category)].slice(0,6);
+    this.sql.exec('INSERT INTO comparison_history VALUES(?,?,?) ON CONFLICT(uid,category) DO UPDATE SET families=excluded.families',id,category,JSON.stringify(history));
+  };
   record=(m:Match)=>{
     if(!m.result||m.result.void)return;
     for(const r of m.result.rankings)this.sql.exec('INSERT OR IGNORE INTO results VALUES(?,?,?,?,?,?,?,?,?,?,?,?)',m.code,r.id,m.category,m.mode,Number(m.realm==='registered'&&m.mode!=='practice'),r.rank,r.score2,r.correct,r.incorrect,r.gross,r.net,m.result.at);

@@ -3,7 +3,7 @@ import {catalog,categoryAvailability} from './catalog.ts';
 import {cryptoSnapshot,DataError,digest} from './provider.ts';
 import type {CategoryId,DataEnvironment,Observation,Snapshot} from './types.ts';
 export {catalog,categoryAvailability,DataError};
-export {buildDeck,compareCards} from './deck.ts';
+export {buildDeck} from './deck.ts';
 export type {CategoryId,Card,Clue,Deck,Snapshot,Observation,DataEnvironment} from './types.ts';
 const cultureCache=new Map<string,Promise<Snapshot>>();
 export async function loadSnapshot(category:string,env:DataEnvironment={},now=Date.now()):Promise<Snapshot>{

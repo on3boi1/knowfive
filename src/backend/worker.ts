@@ -66,6 +66,14 @@ export class Arena {
       if(token)store.sql.exec('DELETE FROM sessions WHERE token=?',hash(token));
       return json(session(a),200,{'Set-Cookie':cookie(store.session(a.id,now+ttl),ttl)});
     }
+    if(p==='/api/auth/wallet'&&post){
+      requireGame(actor&&!actor.guest&&typeof b.identityToken==='string','Sign in to refresh your wallet.',401);
+      const principal=store.one<{principal:string}>('SELECT principal FROM actors WHERE id=?',actor.id)?.principal;
+      requireGame(principal,'Account unavailable.',401);
+      const {syncVerifiedWallet}=await import('../identity/privy.ts');
+      await syncVerifiedWallet(this.env,actor.id,principal,b.identityToken).catch(()=>{throw new GameError('Wallet verification unavailable.',401)});
+      return json({ok:true});
+    }
     if(p==='/api/logout'&&post){store.sql.exec('DELETE FROM sessions WHERE token=?',hash(token));return json({ok:true},200,{'Set-Cookie':cookie('',0)});}
     if(p==='/api/leaderboard'&&!post)return json({rows:store.leaders(url.searchParams.get('category')??'')});
     if(p.startsWith('/api/admin/')){

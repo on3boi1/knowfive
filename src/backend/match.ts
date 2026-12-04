@@ -1,5 +1,6 @@
+import {comparisonOptions, investigationOptions, plausible, selectComparison, type Comparison} from '../data/intelligence.ts';
 import { randomInt, randomUUID } from 'node:crypto';
-import { compareCards, type Deck } from '../data/index.ts';
+import { type Deck } from '../data/index.ts';
 import { makeCommitment } from '../identity/commitment.ts';
 import { RULES, durations, integer, platformFee, requireGame, score2, shortText, type Capacity, type Mode } from './rules.ts';
 
@@ -13,12 +14,12 @@ type Ranking = {id:string;rank:number;score:number;score2:number;complete:boolea
 export interface Match {
   code:string;mode:Mode;category:string;capacity:Capacity;version:string;realm:string;created:number;phase:Phase;deadline:number;seats:Seat[];
   deck:Deck|null; cards:Record<string,string>; choices:Record<string,number>; revealed:boolean;
-  known:Record<string,Record<string,number[]>>; comparisons:Record<string,Record<string,string>>; investigated:string[]; trades:Record<string,number>;
+  known:Record<string,Record<string,number[]>>; comparisons:Record<string,Record<string,string>>; comparisonFacts?:Record<string,Record<string,Comparison>>; investigated:string[]; trades:Record<string,number>;
   boards:Record<string,Record<string,string[]>>; offers:Offer[]; listings:Listing[]; guesses:Record<string,GuessSet>; seq:number;
   chat:{id:string;from:string;text:string;at:number}[]; muted:Record<string,string[]>; commit:{digest:string;salt:string}|null;
   result:null|{rankings:Ranking[];identities:Record<string,string>;void:boolean;at:number;fee:number;digest:string;salt:string;payload:unknown};
 }
-export interface MatchIO {pay:(from:string,to:string,amount:number,reason:string,id:string)=>void; balance:(wallet:string)=>number; record:(m:Match)=>void}
+export interface MatchIO {pay:(from:string,to:string,amount:number,reason:string,id:string)=>void; balance:(wallet:string)=>number; record:(m:Match)=>void; recentComparisons:(id:string,category:string)=>string[]; rememberComparison:(id:string,category:string,family:string)=>void}
 export function seat(id:string,name:string,guest:boolean,bot=false,wallet=id):Seat {
   return {id,name,guest,bot,wallet,ready:bot,opened:bot,forfeited:false};
 }
@@ -41,6 +42,14 @@ function knows(m:Match,who:string,subject:string,n:number) {return who===subject
 function give(m:Match,who:string,subject:string,n:number) {(m.known[who][subject]??=[]).push(n);}
 function pick<T>(a:T[]):T {requireGame(a.length,'No eligible information remains.',409);return a[randomInt(a.length)];}
 function remain(m:Match,who:string,subject:string) {return [0,1,2,3,4].filter(n=>!knows(m,who,subject,n));}
+function leads(m:Match,me:string,target:string){
+  const own=card(m,me), rival=card(m,target);
+  const known=[0,1,2,3,4].filter(i=>knows(m,me,target,i));
+  const previous=m.comparisonFacts?.[me]?.[target];
+  const remaining=plausible(m.deck!.pool,own.id,known.map(i=>rival.clues[i]),previous);
+  return {investigations:investigationOptions(rival,known,remaining),
+    comparisons:m.comparisons[me][target]?[]:comparisonOptions(own,rival,m.deck!.pool,remaining)};
+}
 function all(m:Match,fn:(s:Seat)=>boolean){return m.seats.every(p=>p.forfeited||fn(p));}
 function opening(m:Match,at:number) {
   m.phase='OPENING'; m.deadline=at+durations(m.capacity).openingMs;
@@ -159,8 +168,21 @@ export function act(m:Match,me:string,a:Action,at:number,io:MatchIO,deck?:Deck) 
   phase('INVESTIGATION');
   if(a.type==='investigate'||a.type==='compare'){
     const target=opponent(m,me,a.target).id;
-    if(a.type==='compare'){requireGame(!m.comparisons[me][target],'You already compared this opponent.',409);m.comparisons[me][target]=compareCards(card(m,me),card(m,target));}
-    else {requireGame(!m.investigated.includes(me),'Your free investigation is spent.',409);give(m,me,target,pick(remain(m,me,target)));m.investigated.push(me);}return;
+    const available=leads(m,me,target);
+    if(a.type==='compare'){
+      requireGame(!m.comparisons[me][target],'You already compared this opponent.',409);
+      const fact=selectComparison(available.comparisons,io.recentComparisons(me,m.category));
+      requireGame(fact,'Your clues already cover every useful comparison with this opponent.',409);
+      m.comparisons[me][target]=fact.text;
+      ((m.comparisonFacts??={})[me]??={})[target]=fact;
+      io.rememberComparison(me,m.category,fact.family);
+    }else{
+      requireGame(!m.investigated.includes(me),'Your free investigation is spent.',409);
+      const lead=available.investigations[0];
+      requireGame(lead,'No private clue narrows this opponent’s identity further. Your investigation is still available.',409);
+      give(m,me,target,lead.index);m.investigated.push(me);
+    }
+    return;
   }
   if(a.type==='offer'){
     const target=opponent(m,me,a.target),n=integer(a.index,0,4);
@@ -200,7 +222,11 @@ export function view(m:Match,me:string,at:number,balance:number) {
     openingChoice:m.choices[me]??null,intel,pool:m.deck?.pool.map(({id,name,symbol,image})=>({id,name,symbol,image}))??[],boards:m.boards[me],comparisons:m.comparisons[me],
     offers:m.offers.filter(o=>o.from===me||o.to===me).map(o=>({id:o.id,from:o.from,to:o.to,status:o.status,weight:clue(m,o.from,o.index).weight,counterWeight:o.counter===undefined?null:clue(m,o.to,o.counter).weight,...(o.from===me?{index:o.index}:{})})),
     listings:m.listings.filter(l=>l.seller===me||l.buyers.includes(me)||(l.active&&!knows(m,me,l.subject,l.index))).map(l=>({id:l.id,seller:l.seller,subject:l.subject,weight:clue(m,l.subject,l.index).weight,price:l.price,bought:l.buyers.includes(me),active:l.active,...(l.seller===me?{index:l.index}:{})})),
+    leads:m.phase==='INVESTIGATION'?Object.fromEntries(m.seats.filter(p=>p.id!==me).map(p=>{
+      const options=leads(m,me,p.id);
+      return [p.id,{investigate:!m.investigated.includes(me)&&options.investigations.length>0,compare:options.comparisons.length>0}];
+    })):undefined,
     used:{investigation:m.investigated.includes(me),comparisons:Object.keys(m.comparisons[me]),exchanges:m.trades[me]},muted:m.muted[me],
-    chat:m.chat.filter(c=>!m.muted[me].includes(c.from)),result:m.result?{...m.result,dealProof:{...m.commit,payload:dealPayload(m)}, evidence:m.deck!.pool.filter(c=>Object.values(m.cards).includes(c.id)).map(c=>({id:c.id,name:c.name,sourceUrl:c.sourceUrl,observedAt:c.observedAt,history:c.fieldNotes?.history,clues:c.clues})),predictions:m.guesses}:null,
+    chat:m.chat.filter(c=>!m.muted[me].includes(c.from)),result:m.result?{...m.result,dealProof:{...m.commit,payload:dealPayload(m)}, comparisonEvidence:m.comparisonFacts?.[me]??{},evidence:m.deck!.pool.filter(c=>Object.values(m.cards).includes(c.id)).map(c=>({id:c.id,name:c.name,sourceUrl:c.sourceUrl,observedAt:c.observedAt,history:c.fieldNotes?.history,solanaPool:c.fields.sol_pool==='yes'?c.contract:undefined,clues:c.clues})),predictions:m.guesses}:null,
     source:m.deck?.source??'',asOf:m.deck?.asOf??''};
 }
