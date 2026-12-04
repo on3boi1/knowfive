@@ -40,12 +40,44 @@ export function cardBack(c:Candidate,category:string,clues:Clue[]|string[],sampl
  }).join('');
  return shell(c,category,'back',top(category,sample&&upcoming(category)?'Coming soon':'Clue file')+`<div class="dossier-title"><span>${e(categoryLabel[category]||category)}</span><strong>${e(c.name)}</strong></div><div class="dossier-rows">${dossier}</div><div class="foil-foot"><span>${icon(sample?'cards':'lock')}${sample?'Showcase dossier':'Private dossier'}</span><span class="foil-bars"></span></div>`);
 }
-export function cardGallery(){
- return examples.map((c,i)=>`<div class="exhibit-card" data-exhibit="${i}" data-slot="${i>2?i-5:i}"><div class="turntable"><div class="specimen-a">${cardFront(c,c.category,'gallery')}</div><div class="specimen-b">${cardBack(c,c.category,c.clues,true)}</div></div></div>`).join('');
+export function cardGallery() {
+ const cards=examples.map((c,i)=>`<div class="exhibit-card" data-exhibit="${i}" data-slot="${i>2?i-5:i}" aria-hidden="true">
+  <div class="turntable"><div class="specimen-a">${cardFront(c,c.category,'gallery')}</div><div class="specimen-b">${cardBack(c,c.category,c.clues,true)}</div></div></div>`);
+ const targets=examples.map((c,i)=>`<button class="card-hit" type="button" data-hit="${i}" data-slot="${i>2?i-5:i}" data-act="select-art" data-id="${i}" aria-label="Inspect ${e(c.name)}" aria-expanded="false"></button>`);
+ return cards.join('')+`<div class="hit-plane">${targets.join('')}</div><span class="sr-only" data-inspected-description></span>`;
 }
-export function updateGallery(active:number){
- for(const el of document.querySelectorAll<HTMLElement>('[data-exhibit]')){const slot=(Number(el.dataset.exhibit)-active+7)%5-2;el.dataset.slot=String(slot);el.setAttribute('aria-hidden',String(slot!==0));}
- const c=examples[active];const stage=document.querySelector<HTMLElement>('.exhibit');if(stage)stage.dataset.world=c.category;const position=document.querySelector('[data-gallery-position]');if(position)position.textContent=String(active+1).padStart(2,'0')+' / 05';const label=document.querySelector('[data-gallery-label]');
- if(label)label.textContent=c.name+' / '+(upcoming(c.category)?categoryLabel[c.category]+' · Coming soon':categoryLabel[c.category]);
+export function updateGallery(active:number,inspected:number|null=null){
+ const stage=document.querySelector<HTMLElement>('.vault');
+ if(!stage)return;
+ const shown=inspected??active,c=examples[shown];
+ stage.dataset.world=c.category;stage.classList.toggle('inspecting',inspected!==null);
+ document.documentElement.dataset.world=c.category;
+ for(const el of stage.querySelectorAll<HTMLElement>('[data-exhibit],[data-hit]')){
+  const i=Number(el.dataset.exhibit??el.dataset.hit),slot=(i-active+7)%5-2;
+  el.dataset.slot=String(slot);el.classList.toggle('in-hand',i===inspected);
+  if(el instanceof HTMLButtonElement){
+   el.tabIndex=slot===0||i===inspected?0:-1;el.setAttribute('aria-expanded',String(i===inspected));
+   if(i===inspected)el.setAttribute('aria-describedby','inspected-description');else el.removeAttribute('aria-describedby');
+  }
+ }
+ for(const plate of stage.querySelectorAll<HTMLElement>('[data-scenery]')){
+  const selected=plate.dataset.scenery===c.category;
+  if(selected)plate.dataset.loaded='';
+  plate.classList.toggle('in-focus',selected);
+ }
+ const position=stage.querySelector('[data-gallery-position]'),label=stage.querySelector('[data-gallery-label]'),description=stage.querySelector<HTMLElement>('[data-inspected-description]');
+ if(position)position.textContent='0'+(shown+1)+' / 05';if(label)label.textContent=categoryLabel[c.category];
+ if(description){description.id='inspected-description';description.textContent=inspected===null?'':c.name+'. '+c.clues.join(' ')}
 }
-
+/** The collection reader contains public examples only. Match dossiers stay in the room. */
+export function inspection(active:number){
+ const c=examples[active];
+ return `<div class="evidence-reader" data-world="${e(c.category)}">
+  <div class="reader-stage"><div class="gallery-inspection" data-reader-face="front"><div class="reader-turn">
+   <div class="reader-front">${cardFront(c,c.category,'gallery')}</div>
+   <div class="reader-back" aria-hidden="true">${cardBack(c,c.category,c.clues,true)}</div>
+  </div></div><button class="reader-flip" data-act="reader-flip">${icon('flip')} Flip card</button></div>
+  <section class="reader-clues" aria-label="Five clues"><div class="reader-label"><span class="cuts" aria-hidden="true"></span> Five clues</div>
+  ${c.clues.map((clue,i)=>`<details class="sealed-clue"><summary><b>0${i+1}</b><span>Clue ${i+1}</span><i aria-hidden="true"></i>${icon('next')}</summary><p>${e(clue)}</p></details>`).join('')}
+  <a class="reader-source" href="${e(c.source)}" rel="noopener" target="_blank">${icon('book')} Verify the source ↗</a></section></div>`;
+}
