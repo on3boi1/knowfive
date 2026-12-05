@@ -27,7 +27,7 @@ type Userlike={guest:boolean}|null;
 function percent(a:number,b:number){return b?`${(100*a/b).toFixed(1).replace(/\.0$/,'')}%`:'—'}
 function walletPanel(wallet:Profile['wallet']){
  const address=wallet?.address;
- return `<section class="sheet"><div class="panel-tag">${icon('key')}Solana wallet � Devnet</div>
+ return `<section class="sheet"><div class="panel-tag">${icon('key')}Solana wallet · Devnet</div>
   ${address?`<label class="field">Wallet address<input readonly value="${e(address)}"></label>
    ${button('copy-wallet','Copy address')}
    <a class="button" href="https://explorer.solana.com/address/${encodeURIComponent(address)}?cluster=devnet" target="_blank" rel="noopener noreferrer">View on Solana Explorer</a>`:
