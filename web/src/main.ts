@@ -13,7 +13,7 @@ import {mobileLinks} from './frontdoor';
 import {observeStory} from './story';
 import * as v from './views';
 import {freshTable,tableView,ownClueMenu} from './room';
-import {dialog,closeDialog,message,e,button} from './ui';
+import {dialog,closeDialog,message,e,button,icon} from './ui';
 let quickCode='',weeklyCategory='cryptocurrencies';
 let meta:Meta|null=null,session:Session={user:null,activeRoom:null},room:Room|null=null,ui=freshTable(),mode='public',capacity=2,category='cryptocurrencies',gallery=0,demo=false,filter='',theme=localStorage.getItem('theme')||'dark';
 let profile:Profile|null=null,leaders:Leader[]=[],cycles:Cycle[]=[],failure='',busy=false,loading=false,epoch=0,socket:WebSocket|null=null,offset=0;
@@ -24,9 +24,14 @@ const err=(x:unknown)=>x instanceof Error?x.message:'Request failed.';
 let stopStory=()=>{};
 let checkedSessionAt=0;
 let bootRequest:Promise<{meta:Meta;session:Session}>|undefined;
+function applyTheme(){
+ document.documentElement.dataset.theme=theme;
+ document.querySelector('meta[name="theme-color"]')?.setAttribute('content',theme==='dark'?'#191819':'#f4f1eb');
+}
 function render(){
  stopStory();
- document.documentElement.dataset.theme=theme;document.querySelector('meta[name="theme-color"]')?.setAttribute('content',theme==='dark'?'#191819':'#f4f1eb');const p=page();document.documentElement.dataset.world=p==='room'&&room?room.category:p==='five-drop'?weeklyCategory:category;let content='';
+ galleryObserver.disconnect();stageVisible=false;clearTimeout(rotationTimer);
+ applyTheme();const p=page();document.documentElement.dataset.world=p==='room'&&room?room.category:p==='five-drop'?weeklyCategory:category;let content='';
  if(p==='home'||p==='main')content=v.home(gallery);
  else if(failure)content=v.statusPanel('Connection interrupted',failure);
  else if(p==='arena'||p==='join')content=v.arena(meta,session,category,capacity,mode,p==='join'?path()[1]||'':'',busy);
@@ -69,16 +74,22 @@ function render(){
  }
  const chat=document.querySelector<HTMLInputElement>('#chat-text');if(chat&&draftText){chat.value=draftText;if(focused)chat.focus()}
  if(profile&&p==='profile'&&!profile.user.guest){const a=document.querySelector('#achievements');if(a)a.innerHTML='<h3>Achievements</h3>'+badges.map(x=>'<div class="badge"><img loading="lazy" src="/api/identity/metadata/'+e(x.id)+'.svg" alt=""><span>'+e(x.name)+' · '+(x.earned?'Earned':'Locked')+'</span>'+(x.earned?button('claim','Claim on Devnet',undefined,'data-id="'+e(x.id)+'"'):'')+'</div>').join('');document.querySelector('#account-controls')?.insertAdjacentHTML('beforeend',button('logout','Sign out'))}
- if(p==='home'||p==='main'){updateGallery(gallery,inspected);updateMotionControl();stopStory=observeStory()}
+ if(p==='home'||p==='main'){updateGallery(gallery,inspected);updateMotionControl();stopStory=observeStory();const stage=app.querySelector('.vault-scene');if(stage)galleryObserver.observe(stage)}
  tick();
 }
 const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
 let galleryPaused=motionPreference.matches,inspected:number|null=null,inspectionMode:'hover'|'pinned'|null=null,hoverStage=false;
 let rotationTimer=0,hoverTimer=0;
 const fine=matchMedia('(hover:hover) and (pointer:fine) and (min-width:701px)');
+let stageVisible=false;
+const galleryObserver=new IntersectionObserver(entries=>{
+ const stage=app.querySelector('.vault-scene');
+ for(const entry of entries)if(entry.target===stage)stageVisible=entry.isIntersecting;
+ scheduleRotation();
+});
 function scheduleRotation(){
  clearTimeout(rotationTimer);
- if(!canRotate(['home','main'].includes(page()),galleryPaused,hoverStage,inspected,document.hidden))return;
+ if(!canRotate(stageVisible&&['home','main'].includes(page()),galleryPaused,hoverStage,inspected,document.hidden))return;
  rotationTimer=window.setTimeout(()=>{
   if(document.querySelector('dialog[open],.vault :focus-visible'))scheduleRotation();else focusWorld((gallery+1)%examples.length);
  },7000);
@@ -161,7 +172,10 @@ async function click(a:string,id:string,target:string,value:string){
  switch(a){
  case 'hide-tips':ui.tips=false;localStorage.setItem('kf-hide-tips','1');render();return;
  case 'enable-tips':localStorage.removeItem('kf-hide-tips');localStorage.removeItem('kf-guided-room');ui.tips=true;if(page()==='room'&&room&&!['COMPLETE','CANCELLED'].includes(room.phase))localStorage.setItem('kf-guided-room',room.code);closeDialog();render();message('Match tips enabled.');return;
- case 'theme':theme=theme==='dark'?'light':'dark';localStorage.setItem('theme',theme);render();return;
+ case 'theme':theme=theme==='dark'?'light':'dark';localStorage.setItem('theme',theme);applyTheme();{
+  const toggle=document.querySelector<HTMLButtonElement>('[data-act="theme"]');
+  if(toggle){toggle.setAttribute('aria-label',theme==='dark'?'Switch to light theme':'Switch to dark theme');toggle.innerHTML=icon(theme==='dark'?'sun':'moon')}
+ }return;
  case 'how':case 'rules':case 'privacy':dialog(a==='how'?'How to play':a==='rules'?'Edition rules':'Privacy',v[a]());return;
  case 'feedback':dialog('Send feedback','<form data-form="feedback"><label class="field">Your feedback<textarea required maxlength="1500" name="text"></textarea></label><button class="button primary">Send feedback</button></form>');return;
  case 'close-dialog':closeDialog();return;
@@ -269,7 +283,7 @@ window.addEventListener('hashchange',()=>{closeDialog();hoverStage=false;release
 window.setInterval(()=>{tick();if(page()==='five-drop'&&!loading&&!document.hidden){
  const now=Date.now(),due=[...document.querySelectorAll<HTMLElement>('[data-week-next]')].some(el=>Number(el.dataset.weekNext)>0&&Number(el.dataset.weekNext)<=now);
  if(due)void refresh();}},500);window.setInterval(()=>{if(page()==='room'&&room&&!['CANCELLED','COMPLETE'].includes(room.phase)&&(!document.hidden&&(!socket||room.deadline&&room.deadline<=Date.now()+offset))){void sync(room.code).catch(()=>{});connect(room.code)}},3500);
-function updateMotionControl(){document.documentElement.dataset.motion=galleryPaused?'reduce':'normal';const control=document.querySelector<HTMLElement>('[data-motion-toggle]');if(control){control.textContent=galleryPaused?'▷':'Ⅱ';control.setAttribute('aria-label',galleryPaused?'Resume showcase':'Pause showcase');document.querySelector('.display-case')?.classList.toggle('paused',galleryPaused)}}
+function updateMotionControl(){const control=document.querySelector<HTMLElement>('[data-motion-toggle]');if(control){control.textContent=galleryPaused?'▷':'Ⅱ';control.setAttribute('aria-label',galleryPaused?'Resume showcase':'Pause showcase');document.querySelector('.display-case')?.classList.toggle('paused',galleryPaused)}}
 scheduleRotation();
 document.addEventListener('error',ev=>{if(ev.target instanceof HTMLImageElement&&ev.target.hasAttribute('data-identity-image')){ev.target.hidden=true;ev.target.closest('.identity-window')?.classList.add('missing-image')}},true);
 void refresh();

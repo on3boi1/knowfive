@@ -123,4 +123,6 @@ html{scroll-padding-top:calc(var(--mast-h) + var(--s4))}
  #dialog:has(.evidence-reader){max-height:90svh;overflow:auto}.sealed-clue summary{min-height:42px}.sealed-clue[open] p{margin-bottom:8px}}
 @media(prefers-reduced-motion:reduce){.reader-turn,.sealed-clue summary i,.sealed-clue p,.pack.opening-pack .seal,.new-phase .personal-content,#dialog[open]:has(.menu-list){animation:none!important;transition:none!important}}
 @media(max-width:480px){.mast .identity-link span{display:none}.mast .identity-link{width:40px;min-width:40px;justify-content:center;padding:0;border-left:0}.mast-row .nav-tools{gap:3px}}
-:root[data-motion=reduce] :is(.vault,.story-board,.evidence-reader,.table) *, :root[data-motion=reduce] .world-plate{animation:none!important;transition:none!important}
+/* Keep the shadow on the static face so the moving card can be composited directly. */
+.vault .exhibit-card{filter:none}
+.vault .exhibit-card .specimen-a,.vault .exhibit-card .specimen-b{box-shadow:1px 8px 12px #07060b55}
