@@ -39,7 +39,10 @@ function render(){
  else if(p==='room'&&room)content=tableView(room,ui,v.catName(room.category,meta?.categories));
  else if(p==='leaderboard')content=v.leaderboard(leaders,meta?.categories||[],filter);
  else if(p==='five-drop')content=v.weekly(cycles,meta?.categories||[],demo,session.user,weeklyCategory);
- else if((p==='profile'||p==='player')&&profile)content=v.profileView(profile,p==='profile',meta?.categories||[]);
+ else if((p==='profile'||p==='player')&&profile){
+  const address=p==='profile'&&providerWallet?.userId===profile.user.id?providerWallet.address:undefined;
+  content=v.profileView(address&&!profile.wallet?.current?{...profile,wallet:{address,current:false,pending:true}}:profile,p==='profile',meta?.categories||[]);
+ }
  else if(p==='profile')content='<section class="width inner"><h1>YOUR PROFILE.</h1><p>Save your competitive record with email or a Solana wallet.</p>'+button('auth-open','Sign in','key')+' '+button('play-now','Play as guest','play')+'</section>';
  else content=v.statusPanel('Page unavailable','Return to the Arena to find a table.','go-arena','Enter arena');
  // Keep unsent chat across room broadcasts.
@@ -132,6 +135,7 @@ document.addEventListener('pointerout',ev=>{
 document.addEventListener('pointerdown',ev=>{
  if(inspectionMode==='pinned'&&ev.target instanceof Element&&!ev.target.closest('.vault-scene,dialog'))releaseCard();
 });
+let providerWallet:{userId:string;address:string}|undefined;
 let badges:{id:string;name:string;earned:boolean}[]=[];
 function tick(){const node=document.querySelector('[data-countdown]');if(node&&room?.deadline){const t=Math.max(0,Math.ceil((room.deadline-Date.now()-offset)/1000));node.textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');const timer=node.closest<HTMLElement>('.phase-timer');if(timer){const phases:Record<string,number>={CARD_REVEAL:6,OPENING:room.capacity===3?60:30,INVESTIGATION:room.capacity===3?180:120,PREDICTION:room.capacity===3?60:30};timer.style.setProperty('--remaining',String(Math.min(1,t/(phases[room.phase]||900))));timer.classList.toggle('urgent',t<=10)}}}
 function receive(r:Room){
@@ -200,8 +204,17 @@ async function click(a:string,id:string,target:string,value:string){
  case 'capacity':capacity=Number(value);render();return;
  case 'start':await enter({mode,category,capacity});return;
  case 'retry':await refresh();return;
- case 'auth-open':if(!meta?.privyAppId)throw new Error('Sign-in is unavailable. Guest play is available.');closeDialog();(await import('./auth')).signIn(meta.privyAppId,s=>{session=s;void refresh()});return;
- case 'logout':await (await import('./auth')).logout();await refresh();return;
+ case 'copy-wallet':if(page()==='profile'&&profile&&!profile.user.guest){
+  const address=profile.wallet?.current?profile.wallet.address:providerWallet?.userId===profile.user.id?providerWallet.address:profile.wallet?.address;
+  if(address){await navigator.clipboard.writeText(address);message('Wallet address copied.')}
+ }return;
+ case 'wallet-setup':
+ case 'auth-open':
+  if(!meta?.privyAppId)throw new Error('Sign-in is unavailable. Guest play is available.');
+  closeDialog();
+  (await import('./auth')).signIn(meta.privyAppId,(s,address)=>{session=s;if(s.user&&address)providerWallet={userId:s.user.id,address};void refresh()},a==='wallet-setup');
+  return;
+ case 'logout':await (await import('./auth')).logout();providerWallet=undefined;await refresh();return;
  case 'start-demo':await guest();await api('/weekly/demo',{category:weeklyCategory});await refresh();return;
  case 'weekly-mode':demo=value==='demo';await refresh();return;
  case 'claim':{const r=await api<{status:string}>('/identity/claim',{badge:id});showChainStatus(r,'claim',id);return}

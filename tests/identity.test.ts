@@ -18,6 +18,13 @@ test('Privy verifies an access session and binds the Solana wallet to the same i
  const address=Keypair.generate().publicKey.toBase58();
  const identity=await jwt({linked_accounts:JSON.stringify([{type:'wallet',chain_type:'solana',wallet_client_type:'privy',address}])});
  const wallet=await verifyLinkedWallet(identity,did,env);assert.equal(wallet?.address,address);
+ const external=Keypair.generate().publicKey.toBase58();
+ const withBoth=await jwt({linked_accounts:JSON.stringify([
+  {type:'wallet',chain_type:'solana',wallet_client_type:'phantom',address:external},
+  {type:'wallet',chain_type:'solana',wallet_client_type:'privy',address}
+ ])});
+ assert.equal((await verifyLinkedWallet(withBoth,did,env)).address,address);
+ assert.equal((await verifyLinkedWallet(await jwt({linked_accounts:'[]'}),did,env)).address,null);
  await assert.rejects(verifyLinkedWallet(identity,'did:privy:another',env));await assert.rejects(verifyAccessToken(identity,env));
 });
 test('Devnet wire transactions sign an immutable one-of-one and the sealed match digest',async()=>{

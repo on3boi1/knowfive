@@ -68,6 +68,8 @@ export async function syncVerifiedWallet(env: PrivyEnv & { DB: D1Database }, use
   await env.DB.prepare(`INSERT INTO identity_wallets (player_id, address, issued_at, expires_at)
     VALUES (?, ?, ?, ?) ON CONFLICT(player_id) DO UPDATE SET address=excluded.address,
     issued_at=excluded.issued_at, expires_at=excluded.expires_at
-    WHERE excluded.issued_at > identity_wallets.issued_at`).bind(userId, wallet.address, wallet.issuedAt, wallet.expiresAt).run();
+    WHERE excluded.issued_at > identity_wallets.issued_at
+      OR (excluded.issued_at = identity_wallets.issued_at
+        AND identity_wallets.address IS NULL AND excluded.address IS NOT NULL)`).bind(userId, wallet.address, wallet.issuedAt, wallet.expiresAt).run();
   return wallet.address;
 }

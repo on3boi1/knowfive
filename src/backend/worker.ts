@@ -84,7 +84,11 @@ export class Arena {
     if(p.startsWith('/api/weekly')||p==='/api/admin/demo')return json(await weeklyRoute(p,url,post,b,actor,store,this.env,fn=>this.tx(fn),now));
     if(p.startsWith('/api/players/')&&!post){const a=store.one<Actor>('SELECT id,name,guest FROM actors WHERE id=? AND guest=0',p.slice(13));requireGame(a,'Player not found.',404);return json(store.profile(a,false));}
     requireGame(actor,'Enter as a guest or sign in.',401);
-    if(p==='/api/profile'){if(post)store.sql.exec('UPDATE actors SET name=? WHERE id=?',actor.name=shortText(b.name,28,'a name'),actor.id);return json(store.profile(actor,true));}
+    if(p==='/api/profile'){if(post)store.sql.exec('UPDATE actors SET name=? WHERE id=?',actor.name=shortText(b.name,28,'a name'),actor.id);const profile=store.profile(actor,true);
+      if(actor.guest)return json(profile);
+      const wallet=await this.env.DB.prepare('SELECT address, expires_at AS expiresAt FROM identity_wallets WHERE player_id=?')
+        .bind(actor.id).first<{address:string|null;expiresAt:number}>();
+      return json({...profile,wallet:wallet?.address?{address:wallet.address,current:wallet.expiresAt*1000>now}:null});}
     if(p==='/api/feedback'&&post){store.limited('feedback:'+actor.id,Math.floor(now/3600000),8);store.sql.exec('INSERT INTO feedback VALUES(?,?,?,?,?)',randomUUID(),actor.id,'feedback',shortText(b.text,1500,'feedback'),now);return json({ok:true});}
     const realm=actor.guest?'guest':'registered';
     if(p==='/api/rooms'&&post||p==='/api/rooms/join'&&post){
