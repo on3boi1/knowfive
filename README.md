@@ -52,3 +52,5 @@ Cloudflare Pages serves the client and forwards same-origin API and WebSocket tr
 KNOWFIVE is an original Consumer Apps entry. The public repository begins on 3 December 2026, within the advertised build window. The game, intelligence engine, visual identity and Cloudflare implementation were developed for this project. The public app and source are ready for review. Independent human multiplayer testing, a real Privy account and wallet walkthrough, funded Devnet confirmation and the final video host link require separate verification. [Demo script and submission materials](docs/submission.md) · [Official Consumer Apps listing](https://superteam.fun/earn/listing/long-tail-consumer-apps-with-coingecko-data/)
 
 [First-visit comprehension test](docs/comprehension-test.md) · [Captioned game demonstration](docs/evidence/KNOWFIVE-demo.mp4)
+
+[Production dependency assessment](docs/dependency-review.md) covers all original audit entries and the remaining wallet SDK risk.
