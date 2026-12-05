@@ -19,3 +19,5 @@ Record the game viewport and cut waiting periods. Label practice opponents and a
 ## Entrant checks
 
 The README includes setup steps, an environment example, screenshots, gameplay, architecture and explanations of both integrations. The official listing also requires a working application, core CoinGecko usage, visible attribution, meaningful Solana usage, eligible build dates and a single track per project. Verify team eligibility, team details, any build-in-public post and the hosted video link under the entrant's own account before submission. [Official track rules](https://superteam.fun/earn/listing/long-tail-consumer-apps-with-coingecko-data/)
+
+The [42-second captioned game demonstration](evidence/KNOWFIVE-demo.mp4) uses production screenshots of an actual guest practice session. The qualifying public video-host link is outstanding.

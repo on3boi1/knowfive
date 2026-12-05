@@ -5,9 +5,9 @@ import {readOperation,operationView,advanceOperation} from '../identity/operatio
 import type {ChainEnv} from '../identity/chain.ts';
 type Env=ChainEnv&{DB:D1Database};
 function earned(s:Store,a:Actor){
- const stats=s.profile(a,true).stats;const results=s.rows<{code:string;rank:number;category:string}>('SELECT code,rank,category FROM results WHERE uid=? AND ranked=1 ORDER BY at,rowid',a.id);
+ const stats=s.profile(a,true).stats;const results=s.rows<{code:string;rank:number;category:string;body:string}>("SELECT r.code,r.rank,r.category,json_object('cards',json_extract(m.body,'$.cards'),'guesses',json_extract(m.body,'$.guesses')) body FROM results r JOIN rooms m ON m.code=r.code WHERE r.uid=? AND r.ranked=1 ORDER BY r.at,r.rowid",a.id);
  let perfectMatches=0,unreadableWins=0,cryptoWins=0,nftWins=0,cultureWins=0;
- for(const row of results){const m=s.room(row.code),g=m.guesses[a.id];if(g&&g.guesses.every(p=>p.confidence===100&&p.candidate===m.cards[p.target]))perfectMatches++;
+ for(const row of results){const m=JSON.parse(row.body) as import('./match.ts').Match,g=m.guesses[a.id];if(g&&g.guesses.every(p=>p.confidence===100&&p.candidate===m.cards[p.target]))perfectMatches++;
  if(row.rank===1){if(Object.values(m.guesses).every(g=>g.guesses.every(p=>p.target!==a.id||p.candidate!==m.cards[a.id])))unreadableWins++;
  if(['music','movies','general','sports'].includes(row.category))cultureWins++;if(row.category==='nfts')nftWins++;if(row.category==='cryptocurrencies')cryptoWins++;}}
  const weeklyWins=s.rows<{result:string}>('SELECT w.result FROM weeks w JOIN entries e ON e.cycle=w.id WHERE e.uid=? AND w.demo=0 AND w.result IS NOT NULL',a.id).filter(w=>JSON.parse(w.result).winners[0]?.id===a.id).length;

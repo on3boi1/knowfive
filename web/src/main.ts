@@ -1,3 +1,4 @@
+import {canRotate,nextInspection} from './showcase';
 import {dismissExpiredAction} from './phase-dialog';
 import './style.css';
 import './exhibit.css';
@@ -21,6 +22,8 @@ const path=()=>location.hash.slice(1).split('/'),page=()=>path()[0]||'home';
 const go=(s:string)=>{location.hash=s};
 const err=(x:unknown)=>x instanceof Error?x.message:'Request failed.';
 let stopStory=()=>{};
+let checkedSessionAt=0;
+let bootRequest:Promise<{meta:Meta;session:Session}>|undefined;
 function render(){
  stopStory();
  document.documentElement.dataset.theme=theme;document.querySelector('meta[name="theme-color"]')?.setAttribute('content',theme==='dark'?'#191819':'#f4f1eb');const p=page();document.documentElement.dataset.world=p==='room'&&room?room.category:p==='five-drop'?weeklyCategory:category;let content='';
@@ -75,7 +78,7 @@ let rotationTimer=0,hoverTimer=0;
 const fine=matchMedia('(hover:hover) and (pointer:fine) and (min-width:701px)');
 function scheduleRotation(){
  clearTimeout(rotationTimer);
- if(galleryPaused||hoverStage||inspected!==null||document.hidden||!['home','main'].includes(page()))return;
+ if(!canRotate(['home','main'].includes(page()),galleryPaused,hoverStage,inspected,document.hidden))return;
  rotationTimer=window.setTimeout(()=>{
   if(document.querySelector('dialog[open],.vault :focus-visible'))scheduleRotation();else focusWorld((gallery+1)%examples.length);
  },7000);
@@ -123,10 +126,16 @@ function tick(){const node=document.querySelector('[data-countdown]');if(node&&r
 function receive(r:Room){
  if(r.commitment&&!r.result&&!sessionStorage.getItem('deal:'+r.code))sessionStorage.setItem('deal:'+r.code,r.commitment);
  if(room?.code===r.code&&r.now<room.now)return;
- if(r.code!==room?.code)ui=freshTable();if(room?.phase!==r.phase){
+ if(r.code!==room?.code){ui=freshTable();const first=localStorage.getItem('kf-guided-room');ui.tips=localStorage.getItem('kf-hide-tips')!=='1'&&(!first||first===r.code);if(!first)localStorage.setItem('kf-guided-room',r.code)}if(room?.phase!==r.phase){
  dismissExpiredAction(room?.phase,r.phase,document.querySelector<HTMLDialogElement>('#dialog'));
  if(r.phase==='OPENING'){ui.cardBack=true;ui.collapsed=false;ui.pane='hand'}if(r.phase==='INVESTIGATION'){ui.collapsed=false;ui.pane='intel'}if(r.phase==='PREDICTION'){ui.pane='prediction'}}room=r;offset=r.now-Date.now();session.activeRoom=['CANCELLED','COMPLETE'].includes(r.phase)?null:r.code;render()}
-async function sync(code:string){const r=await api<Room>('/rooms/'+code);if(page()==='room'&&path()[1]===code&&(!room||r.code!==room.code||r.now>=room.now))receive(r)}
+const syncing=new Map<string,{again:boolean;task:Promise<void>}>();
+function sync(code:string):Promise<void>{
+ const existing=syncing.get(code);if(existing){existing.again=true;return existing.task}
+ const state={again:false,task:Promise.resolve()};
+ state.task=(async()=>{do{state.again=false;await readRoom(code)}while(state.again&&page()==='room'&&path()[1]===code)})().finally(()=>syncing.delete(code));syncing.set(code,state);return state.task;
+}
+async function readRoom(code:string){const r=await api<Room>('/rooms/'+code);if(page()==='room'&&path()[1]===code&&(!room||r.code!==room.code||r.now>=room.now))receive(r)}
 function connect(code:string){
  if(socket||page()!=='room')return;const ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/api/rooms/'+code+'/socket');socket=ws;
  ws.onopen=()=>{if(ws===socket){ui.connected=true;render();void sync(code).catch(()=>{})}};
@@ -136,13 +145,13 @@ function connect(code:string){
 async function refresh(){
  const turn=++epoch,p=page(),id=path()[1];socket?.close();socket=null;ui.connected=false;failure='';loading=true;profile=null;render();
  try{
- if(!meta){const boot=await api<{meta:Meta;session:Session}>('/bootstrap');if(turn!==epoch)return;meta=boot.meta;session=boot.session}
- else if(p!=='room'){const latest=await api<Session>('/me');if(turn!==epoch)return;session=latest}
+ if(!meta){const boot=await (bootRequest??=api<{meta:Meta;session:Session}>('/bootstrap').finally(()=>{bootRequest=undefined}));if(turn!==epoch)return;meta=boot.meta;session=boot.session;checkedSessionAt=Date.now()}
+ else if(p!=='room'&&(Date.now()-checkedSessionAt>30000||p==='profile'||p==='arena'||p==='join')){const latest=await api<Session>('/me');if(turn!==epoch)return;session=latest;checkedSessionAt=Date.now()}
  if(p==='room'){const r=await api<Room>('/rooms/'+encodeURIComponent(id));if(turn!==epoch)return;receive(r);connect(r.code);if(quickCode===r.code){quickCode='';void command('ready').catch(x=>message(err(x)))}}
  if(p==='leaderboard')leaders=(await api<{rows:Leader[]}>('/leaderboard?category='+encodeURIComponent(filter))).rows;
  if(p==='five-drop')cycles=(await api<{cycles:Cycle[]}>('/weekly?demo='+Number(demo)+'&category='+encodeURIComponent(weeklyCategory))).cycles;
  if(p==='player'||(p==='profile'&&session.user)){profile=await api<Profile>(p==='profile'?'/profile':'/players/'+encodeURIComponent(id));if(p==='profile'&&!profile.user.guest)badges=await api('/identity/badges')}
- }catch(x){if(turn===epoch)failure=err(x)}finally{if(turn===epoch){loading=false;render()}}
+ }catch(x){if(turn===epoch)failure=err(x)}finally{if(turn===epoch){loading=false;if((p==='home'||p==='main')&&app.querySelector('.vault')){const header=app.querySelector('.mast');if(header)header.outerHTML=v.navigation(p,session,theme)}else render()}}
 }
 async function guest(){if(!session.user)session=await api<Session>('/guest',{})}
 async function enter(payload:Record<string,unknown>,join=false){await guest();const r=await api<Room>('/rooms'+(join?'/join':''),payload);if(payload.quick&&r.phase==='READY'){quickCode=r.code}go('room/'+r.code)}
@@ -150,6 +159,8 @@ async function command(type:string,fields:Record<string,unknown>={}){if(!room)re
 function chooseClue(action:string,target:string){if(!room?.own)return;dialog('Choose a private clue',room.own.clues.filter(c=>!c.public).map(c=>button(action,c.text,undefined,'data-target="'+e(target)+'" data-id="'+c.index+'"')).join(''))}
 async function click(a:string,id:string,target:string,value:string){
  switch(a){
+ case 'hide-tips':ui.tips=false;localStorage.setItem('kf-hide-tips','1');render();return;
+ case 'enable-tips':localStorage.removeItem('kf-hide-tips');localStorage.removeItem('kf-guided-room');ui.tips=true;if(page()==='room'&&room&&!['COMPLETE','CANCELLED'].includes(room.phase))localStorage.setItem('kf-guided-room',room.code);closeDialog();render();message('Match tips enabled.');return;
  case 'theme':theme=theme==='dark'?'light':'dark';localStorage.setItem('theme',theme);render();return;
  case 'how':case 'rules':case 'privacy':dialog(a==='how'?'How to play':a==='rules'?'Edition rules':'Privacy',v[a]());return;
  case 'feedback':dialog('Send feedback','<form data-form="feedback"><label class="field">Your feedback<textarea required maxlength="1500" name="text"></textarea></label><button class="button primary">Send feedback</button></form>');return;
@@ -163,7 +174,7 @@ async function click(a:string,id:string,target:string,value:string){
    card.querySelector('.reader-front')?.setAttribute('aria-hidden',String(back));card.querySelector('.reader-back')?.setAttribute('aria-hidden',String(!back));
    const ctrl=document.querySelector<HTMLElement>('[data-act="reader-flip"]');if(ctrl)ctrl.setAttribute('aria-label',back?'Show card front':'Show card back')}
   return}
- case 'select-art':if(inspectionMode==='pinned'&&inspected===Number(id))releaseCard();else inspectCard(Number(id),'pinned');return;
+ case 'select-art':{const next=nextInspection(inspected,inspectionMode,Number(id));if(next===null)releaseCard();else inspectCard(next,'pinned');return}
  case 'prev-art':case 'next-art':focusWorld((gallery+(a==='next-art'?1:examples.length-1))%examples.length);return;
  case 'pause-art':galleryPaused=!galleryPaused;updateMotionControl();scheduleRotation();return;
  case 'menu':dialog('Menu',mobileLinks(page()));return;
@@ -257,8 +268,10 @@ document.addEventListener('keydown',ev=>{
 window.addEventListener('hashchange',()=>{closeDialog();hoverStage=false;releaseCard();window.scrollTo(0,0);void refresh()});
 window.setInterval(()=>{tick();if(page()==='five-drop'&&!loading&&!document.hidden){
  const now=Date.now(),due=[...document.querySelectorAll<HTMLElement>('[data-week-next]')].some(el=>Number(el.dataset.weekNext)>0&&Number(el.dataset.weekNext)<=now);
- if(due)void refresh();}},500);window.setInterval(()=>{if(page()==='room'&&room&&!['CANCELLED','COMPLETE'].includes(room.phase)&&(!socket||room.deadline&&room.deadline<=Date.now()+offset)){void sync(room.code).catch(()=>{});connect(room.code)}},3500);
+ if(due)void refresh();}},500);window.setInterval(()=>{if(page()==='room'&&room&&!['CANCELLED','COMPLETE'].includes(room.phase)&&(!document.hidden&&(!socket||room.deadline&&room.deadline<=Date.now()+offset))){void sync(room.code).catch(()=>{});connect(room.code)}},3500);
 function updateMotionControl(){document.documentElement.dataset.motion=galleryPaused?'reduce':'normal';const control=document.querySelector<HTMLElement>('[data-motion-toggle]');if(control){control.textContent=galleryPaused?'▷':'Ⅱ';control.setAttribute('aria-label',galleryPaused?'Resume showcase':'Pause showcase');document.querySelector('.display-case')?.classList.toggle('paused',galleryPaused)}}
 scheduleRotation();
 document.addEventListener('error',ev=>{if(ev.target instanceof HTMLImageElement&&ev.target.hasAttribute('data-identity-image')){ev.target.hidden=true;ev.target.closest('.identity-window')?.classList.add('missing-image')}},true);
-render();void refresh();
+void refresh();
+
+if(new URLSearchParams(location.search).has('measure'))void import('./measure').then(m=>m.measure());

@@ -1,3 +1,4 @@
+import {introduction,openingLine,overview} from './learn';
 import type {Session} from './api';
 import {cardGallery,examples} from './cards';
 import {logo,icon,coin,e} from './ui';
@@ -15,6 +16,7 @@ const worlds = [
 export function home(active:number) {
  const card=examples[active];
  return `<section class="vault" data-world="${card.category}" aria-labelledby="hero-heading">
+  <header class="opening-briefing width"><div><p class="micro">2–3 players · 3–5 minutes · No wallet needed</p><h2>${openingLine}</h2><p>${overview}</p></div><button class="button primary" data-act="play-now">${icon('play')} Start playing</button></header>
   <div class="vault-scene">
    <div class="scene-plates" aria-hidden="true">${worlds.map(([id])=>`<div class="world-plate" data-scenery="${id}"></div>`).join('')}</div>
    <div class="vault-heading"><p class="micro"><span class="cuts" aria-hidden="true"></span> Competitive crypto deduction</p>
@@ -26,9 +28,10 @@ export function home(active:number) {
    <button class="inspect-deeper" data-act="inspect-art">Full dossier</button><button class="inspect-close" data-act="dismiss-art" aria-label="Close card inspection">${icon('close')} Close</button>
    <button class="motion-switch" data-act="pause-art" data-motion-toggle aria-label="Pause showcase">Ⅱ</button></div>
   </div>
-  <div class="entry-strip"><div class="entry-title"><h2>One truth<span>.</span></h2><p>Draw a secret identity. Trade clues. Unmask your opponents.</p></div>
+  <div class="entry-strip"><div class="entry-title"><h2>One truth<span>.</span></h2><p>Reveal, trade, buy or sell clues before you submit your guess.</p></div>
    <div class="entry-actions"><button class="button primary play-cut" data-act="play-now">${icon('play')} Play now</button><a class="arena-link" href="#arena">Multiplayer arena ${icon('next')}</a><small>Instant guest practice · No wallet needed</small></div></div>
  </section>
+ ${introduction()}
  ${matchStory()}
  <section id="tables" class="width playbill" aria-labelledby="playbill-title"><div class="bill-heading"><h2 id="playbill-title">Choose your table.</h2><button class="linkish with-icon" data-act="how">${icon('book')} How to play</button></div>
  <a class="bill-entry" href="#arena"><span class="bill-seal duel-seal" aria-hidden="true"><i></i><i></i></span><span><small>Head to head</small><strong>The Arena</strong></span><p>Two or three players. Buy, sell or exchange clues before the final call.</p>${icon('next')}</a>

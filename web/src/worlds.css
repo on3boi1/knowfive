@@ -1,5 +1,5 @@
 /* The five stage sets share the same camera, card positions and controls. */
-@font-face{font-family:"Archivo Black";src:url("/fonts/archivo-black.ttf") format("truetype");font-weight:900;font-display:swap}
+@font-face{font-family:"Archivo Black";src:url("/fonts/archivo-black.woff2") format("woff2");font-weight:900;font-display:swap}
 :root{
  --bg:#191819;--surface:#212022;--raised:#2e2d30;--line:#474347;--ink:#faf6f1;--muted:#c4bdc0;
  --accent:#ff876e;--lime:#ff7357;--action-text:#211516;--rim:#938a8d;--case:#19181b;--violet:#c5afff;

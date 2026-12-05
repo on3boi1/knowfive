@@ -53,7 +53,10 @@ function leads(m:Match,me:string,target:string){
 function all(m:Match,fn:(s:Seat)=>boolean){return m.seats.every(p=>p.forfeited||fn(p));}
 function opening(m:Match,at:number) {
   m.phase='OPENING'; m.deadline=at+durations(m.capacity).openingMs;
-  for(const p of m.seats) {p.opened=true;if(p.bot)m.choices[p.id]=randomInt(5);}
+  for(const p of m.seats) {p.opened=true;if(p.bot){
+    const hand=card(m,p.id).clues,mostPlausible=Math.max(...hand.map(c=>c.evidence.matched));
+    m.choices[p.id]=pick(hand.flatMap((c,i)=>c.evidence.matched===mostPlausible?[i]:[]));
+  }}
 }
 function investigation(m:Match,at:number) {
   for(const p of m.seats) m.choices[p.id]??=randomInt(5);

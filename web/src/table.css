@@ -19,3 +19,13 @@
 .table .result-ledger div{padding:10px 12px}.table .rank-list li{padding-block:11px}
 @media(min-width:1060px){.table .table-grid{grid-template-columns:clamp(205px,19vw,295px) minmax(0,1fr)}.table .intel-layout{grid-template-columns:minmax(0,1.16fr) minmax(0,1fr)}}
 @media(max-width:610px){.table .rival-head{min-height:73px}.table .prediction-sheet .form-split{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}}
+
+.opening-briefing{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:clamp(16px,2.1vw,32px)}
+.opening-briefing .micro{margin:0 0 5px;color:var(--muted)}.opening-briefing h2{font:800 clamp(1.28rem,2.6vw,2.5rem)/1.13 var(--display);letter-spacing:-.055em;margin:0;color:var(--ink)}
+.opening-briefing p:last-child{margin:6px 0 0;max-width:72ch;color:var(--muted);font-size:clamp(.86rem,1.1vw,1.02rem);line-height:1.45}.opening-briefing .button{flex-shrink:0}
+.learn-first{padding-block:clamp(28px,4.3vw,70px);border-top:1px solid var(--line)}.learn-first h2{max-width:25ch;font:800 clamp(1.55rem,3vw,3.2rem)/1.06 var(--display);letter-spacing:-.055em;margin:0 0 25px}
+.learn-steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(15px,3vw,54px);padding:0;counter-reset:learn}
+.learn-steps li{counter-increment:learn;border-top:2px solid var(--ink);padding-top:12px}.learn-steps li:before{content:counter(learn,decimal-leading-zero);color:var(--world);font:700 .8rem var(--mono)}.learn-steps h3{margin:4px 0;font-size:1.12rem}.learn-steps p,.worked-example p{margin:5px 0;line-height:1.55;max-width:58ch}
+.worked-example,.weekly-rules{border-block:1px solid var(--line);padding:12px 0}.worked-example summary,.weekly-rules summary{cursor:pointer;font-weight:750}.worked-example>div{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding-top:7px}.learn-source{color:var(--muted);font-size:.83rem}
+.live-tip{display:flex;align-items:center;justify-content:space-between;gap:12px;border-left:3px solid var(--world);background:var(--surface);padding:8px 12px;margin:0 0 10px}.live-tip p{font-size:.88rem;line-height:1.4;margin:0}.live-tip button{min-height:40px;white-space:nowrap}
+@media(max-width:660px){.opening-briefing{display:block}.opening-briefing>.button{margin-top:10px;min-height:42px}.learn-steps,.worked-example>div{grid-template-columns:1fr;gap:9px}.learn-steps li{padding:9px 0 4px}.learn-steps li:before{float:left;margin:5px 10px 0 0}.learn-steps p{font-size:.9rem}}
